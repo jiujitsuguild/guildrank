@@ -370,6 +370,8 @@ html.force-pc .conn-badge { top:auto; left:50%; bottom:14px; transform:translate
   vertical-align: middle; flex-shrink: 0;
 }
 .checkin-dot.m-dot { width: 7px; height: 7px; margin-left: 5px; }
+.checkin-dot.second { margin-left: 4px; background: #facc15; box-shadow: 0 0 6px rgba(250,204,21,0.8); }
+.checkin-dot.m-dot.second { margin-left: 3px; }
 .r-title-cell { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 .r-monthly-cell { text-align:right; }
 .r-monthly { font-family:'Cinzel',serif; font-size:24px; font-weight:700; color:var(--white); line-height:1; display:block; }
@@ -600,7 +602,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v2.8</span>
+      <span class="version-tag">v2.9</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -742,6 +744,8 @@ const LANG = {
     errorGeneric: 'エラーが発生しました',
     errorNetwork: '通信エラーです',
     alreadyCheckedIn: (name) => `${name} さんは本日チェックイン済みです ✓`,
+    alreadyCheckedIn2: (name) => `${name} さんは本日2回チェックイン済みです ✓`,
+    checkinDone2Title: '本日2回目！ チェックイン完了',
     serverBusy: '混雑しています。もう一度お試しください',
     nfcHint: 'NFCカードでチェックインしてください',
   },
@@ -772,6 +776,8 @@ const LANG = {
     errorGeneric: 'Ocorreu um erro',
     errorNetwork: 'Erro de conexão',
     alreadyCheckedIn: (name) => `${name}, check-in de hoje já feito ✓`,
+    alreadyCheckedIn2: (name) => `${name}, os 2 check-ins de hoje já foram feitos ✓`,
+    checkinDone2Title: '2º treino de hoje! Check-in concluído',
     serverBusy: 'Muito movimento agora. Tente novamente',
     nfcHint: 'Use o cartão NFC para fazer check-in',
   },
@@ -987,7 +993,12 @@ function initial(name) { return (name||'?')[0]; }
 // ★本日チェックイン済みなら緑ドットのHTMLを返す（未チェックインなら空文字）
 function checkinDotHTML(m, small) {
   if (!m.checkedInToday) return '';
-  return `<span class="checkin-dot${small ? ' m-dot' : ''}" title="本日チェックイン済み"></span>`;
+  const cls = small ? ' m-dot' : '';
+  // ★1日2回まで対応：2回済みの人はドットを2つ（2つ目は金色）
+  if (Number(m.checkinCountToday) >= 2) {
+    return `<span class="checkin-dot${cls}" title="本日2回チェックイン済み"></span><span class="checkin-dot${cls} second" title="本日2回目"></span>`;
+  }
+  return `<span class="checkin-dot${cls}" title="本日チェックイン済み"></span>`;
 }
 function getCurrentMonthLabel() {
   const now=new Date();
@@ -1069,6 +1080,7 @@ async function doCheckin() {
   // ★あとで「本当に失敗したか」を検証するため、送信前の回数を控えておく
   const beforeMonthly = nfcMember.monthly;
   const beforeTotal   = nfcMember.total;
+  const beforeChecked = nfcMember.checkedInToday === true; // ★1日2回対応：朝に済んでいる人の誤判定を防ぐ
 
   const btn      = document.getElementById('checkinBtn');
   const personal = document.getElementById('checkinPersonal');
@@ -1089,12 +1101,13 @@ async function doCheckin() {
     done.classList.add('show');
   }
 
-  function showSuccess(monthly, total) {
+  function showSuccess(monthly, total, count) {
     const m  = Number.isFinite(Number(monthly)) ? Number(monthly) : nfcMember.monthly;
     const tt = Number.isFinite(Number(total))   ? Number(total)   : nfcMember.total;
     personal.classList.remove('show');
     if (doneIcon) doneIcon.textContent = '✅';
-    if (doneTtl)  doneTtl.textContent  = t('checkinDoneTitle');
+    if (doneIcon) doneIcon.textContent = Number(count) === 2 ? '🔥' : '✅';
+    if (doneTtl)  doneTtl.textContent  = Number(count) === 2 ? t('checkinDone2Title') : t('checkinDoneTitle');
     document.getElementById('doneeName').textContent   = nfcMember.name;
     document.getElementById('doneMonthly').textContent = m;
     document.getElementById('doneTotal').textContent   = Number(tt || 0).toLocaleString();
@@ -1127,7 +1140,7 @@ async function doCheckin() {
         if (!fresh) continue;
         allMembers = data.members;
         nfcMember  = fresh;
-        const increased = fresh.monthly > beforeMonthly || fresh.total > beforeTotal || fresh.checkedInToday === true;
+        const increased = fresh.monthly > beforeMonthly || fresh.total > beforeTotal || (fresh.checkedInToday === true && !beforeChecked);
         if (increased) return { increased: true, fresh };
       } catch (e2) { /* 次の試行へ */ }
     }
@@ -1151,13 +1164,14 @@ async function doCheckin() {
     }
 
     if (data.success) {
-      showSuccess(data.monthly, data.total);
+      showSuccess(data.monthly, data.total, data.checkinCountToday);
       fetchData(true); // ランキングも即更新
     } else if (data.already) {
       // 本日チェックイン済みは正常な状態
       checkinDone = true;
-      showSuccess(data.monthly, data.total);
-      showMobileToast(t('alreadyCheckedIn')(nfcMember.name));
+      showSuccess(data.monthly, data.total, data.checkinCountToday);
+      const maxed = data.reason === 'max_reached' || Number(data.checkinCountToday) >= 2;
+      showMobileToast(t(maxed ? 'alreadyCheckedIn2' : 'alreadyCheckedIn')(nfcMember.name));
     } else if (data.error === 'server busy, try again') {
       showRetry(t('serverBusy'));
     } else {
@@ -1168,7 +1182,7 @@ async function doCheckin() {
     const check = await verifyActuallyFailed();
     if (check && check.increased) {
       checkinDone = true;
-      showSuccess(check.fresh.monthly, check.fresh.total);
+      showSuccess(check.fresh.monthly, check.fresh.total, check.fresh.checkinCountToday);
       fetchData(true);
     } else {
       showRetry(t('errorNetwork'));

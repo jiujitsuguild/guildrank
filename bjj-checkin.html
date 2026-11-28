@@ -183,6 +183,20 @@ body {
 }
 .back-btn:hover { background: rgba(212,168,76,0.1); }
 
+/* 本日2回目 */
+.second-badge {
+  display: inline-block;
+  background: rgba(212,168,76,0.14);
+  border: 1px solid rgba(212,168,76,0.5);
+  border-radius: 3px;
+  padding: 5px 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  margin-bottom: 14px;
+}
+
 /* すでにチェックイン済みの場合 */
 .already-badge {
   display: inline-block;
@@ -229,8 +243,9 @@ body {
 
     <!-- 成功 -->
     <div class="state" id="stateSuccess">
-      <span class="icon">✅</span>
-      <div class="state-title green">チェックイン完了</div>
+      <span class="icon" id="successIcon">✅</span>
+      <div class="state-title green" id="successTitle">チェックイン完了</div>
+      <div class="second-badge" id="successSub" style="display:none">2º treino de hoje!</div>
       <div class="member-name" id="successName">—</div>
       <div class="member-count">
         今月 <span id="successMonthly">0</span> 回<br>
@@ -245,7 +260,7 @@ body {
     <!-- すでにチェックイン済み -->
     <div class="state" id="stateAlready">
       <span class="icon">👋</span>
-      <div class="already-badge">本日チェックイン済み</div>
+      <div class="already-badge" id="alreadyBadge">本日チェックイン済み</div>
       <div class="member-name" id="alreadyName">—</div>
       <div class="member-count">
         今月 <span id="alreadyMonthly">0</span> 回<br>
@@ -377,6 +392,17 @@ function showDone(kind, d) {
   document.getElementById(p + 'Name').textContent    = d.name || '';
   document.getElementById(p + 'Monthly').textContent = d.monthly != null ? d.monthly : '—';
   document.getElementById(p + 'Total').textContent   = d.total != null ? Number(d.total).toLocaleString() : '—';
+  // ★1日2回まで対応：2回目の成功は「本日2回目！」、2回済みは専用の表示
+  const cnt = Number(d.checkinCountToday);
+  if (kind === 'success') {
+    const second = cnt === 2;
+    document.getElementById('successIcon').textContent  = second ? '🔥' : '✅';
+    document.getElementById('successTitle').textContent = second ? '本日2回目！ チェックイン完了' : 'チェックイン完了';
+    document.getElementById('successSub').style.display = second ? 'inline-block' : 'none';
+  } else {
+    const maxed = d.reason === 'max_reached' || cnt >= 2;
+    document.getElementById('alreadyBadge').textContent = maxed ? '本日2回チェックイン済み' : '本日チェックイン済み';
+  }
   showState(kind === 'success' ? 'stateSuccess' : 'stateAlready');
   startCloseCountdown(kind === 'success' ? 'progressBar' : 'progressBar2', kind === 'success' ? 'closeHint' : null);
 }
