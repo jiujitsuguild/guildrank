@@ -91,7 +91,7 @@
    "sub_pt": "Seoi nage ②"
   }
  ],
- "tournaments_note": "2026.11.29 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.11.30 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -229,6 +229,12 @@
      "belt": "白",
      "cls": "キッズ4 ミドル級",
      "sex": "女子"
+    },
+    {
+     "name": "近藤 叶梛",
+     "belt": "白",
+     "cls": "キッズ6 ルースター級",
+     "sex": "女子"
     }
    ]
   },
@@ -284,7 +290,7 @@
    "name": "Tokyo Open Jiu Jitsu Championship 2027",
    "short": "東京オープン",
    "date_label": "2027/1/16(土)・17(日)",
-   "venue": "駒沢オリンピック公園体育館（東京）",
+   "venue": "ひがしんアリーナ（墨田区総合体育館）",
    "date": "2027-01-16",
    "until": "2027-01-17",
    "entries": [
@@ -314,6 +320,63 @@
      "belt": "白",
      "cls": "キッズ4 ライトフェザー級"
     },
+    {
+     "name": "大須賀 愛虎",
+     "belt": "白",
+     "cls": "キッズ5 ライト級"
+    },
+    {
+     "name": "大須賀 愛琳",
+     "belt": "白",
+     "cls": "キッズ4 ミドル級",
+     "sex": "女子"
+    }
+   ]
+  },
+  {
+   "name": "Little Samurai Jiu Jitsu Kids Cup 2027",
+   "short": "リトル\nサムライ\nキッズ",
+   "date_label": "2027/1/24(日)",
+   "venue": "鈴鹿市武道館（三重県鈴鹿市）",
+   "date": "2027-01-24",
+   "until": "2027-01-24",
+   "entries": [
+    {
+     "name": "山田 縁",
+     "belt": "白",
+     "cls": "キッズ4 ライトフェザー級"
+    }
+   ]
+  },
+  {
+   "name": "Tokyo International Spring Jiu Jitsu Championship 2027（Gi）",
+   "short": "東京インター\nスプリング",
+   "date_label": "2027/2/13(土)・14(日)",
+   "venue": "駒沢屋内球技場（東京・世田谷区）",
+   "date": "2027-02-13",
+   "until": "2027-02-14",
+   "entries": [
+    {
+     "name": "大須賀 愛虎",
+     "belt": "白",
+     "cls": "キッズ5 ライト級"
+    },
+    {
+     "name": "大須賀 愛琳",
+     "belt": "白",
+     "cls": "キッズ4 ミドル級",
+     "sex": "女子"
+    }
+   ]
+  },
+  {
+   "name": "Kansai International Jiu Jitsu Championship 2027（Gi）",
+   "short": "関西\nインター\nナショナル",
+   "date_label": "2027/3/20(土)",
+   "venue": "吹田市立武道館（大阪府吹田市）",
+   "date": "2027-03-20",
+   "until": "2027-03-20",
+   "entries": [
     {
      "name": "大須賀 愛虎",
      "belt": "白",
