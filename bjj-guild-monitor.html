@@ -208,6 +208,11 @@ body::before {
 .t-belt { display:inline-block; min-width:1.3em; text-align:center; margin-right:.5em; font-size:.85em; font-weight:700; color:#fff; background:color-mix(in srgb,var(--belt) 40%,#000); border:1px solid var(--belt); border-radius:2px; padding:0 .25em; line-height:1.3; }
 .t-ent-sub { font-size:.85em; line-height:1.4; color:var(--white-dim); letter-spacing:.5px; }
 .t-col.cols2 .t-grid { display:grid; grid-template-columns:1fr 1fr; gap:.25em .5em; }
+.t-apply { position:absolute; right:56px; bottom:46px; display:flex; align-items:center; gap:14px; padding:10px 16px 10px 10px; border:1px solid rgba(255,255,255,0.14); border-radius:6px; background:rgba(10,10,20,0.62); pointer-events:none; }
+.t-apply img { width:116px; height:116px; display:block; background:#fff; border-radius:4px; image-rendering:pixelated; shape-rendering:crispEdges; }
+.t-apply-cap { font-size:19px; font-weight:900; letter-spacing:1px; color:var(--white); line-height:1.35; }
+.t-apply-sub { font-size:13px; line-height:1.5; color:var(--white-dim); letter-spacing:.5px; margin-top:3px; }
+.t-apply-url { font-family:'Cinzel',serif; font-size:14px; letter-spacing:2px; color:var(--muted); margin-top:3px; }
 .t-note { position:absolute; right:56px; bottom:12px; font-size:15px; letter-spacing:2px; color:var(--muted); }
 /* 内容が多くて収まらないときに段階的に小さくする（JSが自動で付ける） */
 
@@ -1921,7 +1926,8 @@ function renderTournamentSlide() {
   main.innerHTML = `
     <div class="t-wrap single">
       <div class="t-col" style="--n:${Math.min(list.length, 8) || 1}">${list.map(t => tourCard(t, a.today)).join('')}</div>
-    </div>${note}`;
+    </div>${list.length ? `<div class="t-apply"><img src="qr-asjjf.svg" alt="">
+      <div><div class="t-apply-cap">大会のお申し込みは<br>こちらから</div><div class="t-apply-sub">ASJJF 公式サイト<br>Inscrição nos torneios</div><div class="t-apply-url">asjjf.org</div></div></div>` : ''}${note}`;
   // 収まらないときは全体を少しずつ縮める。0.6倍でも収まらなければ2列にして再挑戦
   main.querySelectorAll('.t-col').forEach(col => {
     const kMax = Math.min(1, (col.clientWidth / (parseInt(col.style.getPropertyValue('--n')) || 1)) / 250);
