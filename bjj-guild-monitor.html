@@ -209,7 +209,7 @@ body::before {
 .t-ent-sub { font-size:.85em; line-height:1.4; color:var(--white-dim); letter-spacing:.5px; }
 .t-col.cols2 .t-grid { display:grid; grid-template-columns:1fr 1fr; gap:.25em .5em; }
 .t-wrap.with-side { grid-template-columns:minmax(0,1fr) 300px; }
-.t-side { min-height:0; overflow:hidden; align-self:start; max-height:calc(100% - 150px); border:1px solid rgba(255,255,255,0.14); border-radius:4px; background:rgba(10,10,20,0.62); padding:16px 18px 10px; }
+.t-side { min-height:0; overflow:hidden; align-self:start; max-height:calc(100% - 214px); border:1px solid rgba(255,255,255,0.14); border-radius:4px; background:rgba(10,10,20,0.62); padding:16px 18px 10px; }
 .t-side-h { font-size:19px; font-weight:900; letter-spacing:2px; color:var(--white); }
 .t-side-hsub { font-family:'Cinzel',serif; font-size:11px; letter-spacing:4px; color:var(--muted); margin:2px 0 10px; }
 .t-side-row { display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 10px; padding:9px 0 9px 12px; border-top:1px solid rgba(255,255,255,0.08); border-left:4px solid var(--tc); margin-left:0; }
@@ -616,7 +616,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.1</span>
+      <span class="version-tag">v3.2</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1931,7 +1931,7 @@ function renderTournamentSlide() {
   const list = all.slice(0, TOUR_MAX - 1);   // 常に1ページ。カードは開催日が近い最大6大会（右端の1枠は参加予定大会の一覧に使う）
   const sideRows = all.map(t => { const n = Array.isArray(t.entries) ? t.entries.length : 0; return n ? `
       <div class="t-side-row" style="--tc:${esc(tourColor(t))}"><div class="t-side-name">${esc(String(t.short || t.name).replace(/\n/g, ''))}</div><div class="t-side-date">${esc(t.date_label || '')}</div><div class="t-side-cnt">${n}<small>名</small></div></div>` : ''; }).join('');
-  const side = sideRows ? `<aside class="t-side"><div class="t-side-h">参加予定の大会</div><div class="t-side-hsub">UPCOMING</div>${sideRows}</aside>` : '';
+  const side = sideRows ? `<aside class="t-side"><div class="t-side-in"><div class="t-side-h">参加予定の大会</div><div class="t-side-hsub">UPCOMING</div>${sideRows}</div></aside>` : '';
   const noteText = newsRaw.tournaments_note || '';
   const note = noteText ? `<div class="t-note">${esc(noteText)}</div>` : '';
   const main = document.getElementById('pcMain');
@@ -1940,6 +1940,12 @@ function renderTournamentSlide() {
       <div class="t-col" style="--n:${Math.min(list.length, 8) || 1}">${list.map(t => tourCard(t, a.today)).join('')}</div>${side}
     </div>${list.length ? `<div class="t-apply"><img src="qr-asjjf.svg" alt="">
       <div><div class="t-apply-cap">大会のお申し込みは<br>こちらから</div><div class="t-apply-sub">ASJJF 公式サイト<br>Inscrição nos torneios</div><div class="t-apply-url">asjjf.org</div></div></div>` : ''}${note}`;
+  // 右の「参加予定の大会」一覧：QRに被らない高さに収まるまで縮める
+  main.querySelectorAll('.t-side').forEach(sd => {
+    const inn = sd.querySelector('.t-side-in'); if (!inn) return;
+    let z = 1; inn.style.zoom = z;
+    while (sd.scrollHeight > sd.clientHeight + 1 && z > 0.5) { z = Math.round((z - 0.03) * 100) / 100; inn.style.zoom = z; }
+  });
   // 収まらないときは全体を少しずつ縮める。0.6倍でも収まらなければ2列にして再挑戦
   main.querySelectorAll('.t-col').forEach(col => {
     const kMax = Math.min(1, (col.clientWidth / (parseInt(col.style.getPropertyValue('--n')) || 1)) / 250);
