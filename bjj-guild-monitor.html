@@ -207,6 +207,8 @@ body::before {
 .t-open { margin-left:.4em; font-family:'Cinzel',serif; font-size:.65em; font-weight:700; letter-spacing:3px; color:#fff; background:color-mix(in srgb,var(--tc) 35%,#000); border:1px solid var(--tc); border-radius:2px; padding:2px 9px; white-space:nowrap; }
 .t-belt { display:inline-block; min-width:1.3em; text-align:center; margin-right:.5em; font-size:.85em; font-weight:700; color:#fff; background:color-mix(in srgb,var(--belt) 40%,#000); border:1px solid var(--belt); border-radius:2px; padding:0 .25em; line-height:1.3; }
 .t-ent-sub { font-size:.85em; line-height:1.4; color:var(--white-dim); letter-spacing:.5px; }
+.t-card.wide { grid-column:span 2; }
+.t-card.wide .t-grid { display:grid; grid-template-columns:1fr 1fr; gap:.3em .6em; }
 .t-col.cols2 .t-grid { display:grid; grid-template-columns:1fr 1fr; gap:.25em .5em; }
 .t-wrap.with-side { grid-template-columns:minmax(0,1fr) 300px; }
 .t-side { min-height:0; overflow:hidden; align-self:start; max-height:calc(100% - 214px); border:1px solid rgba(255,255,255,0.14); border-radius:4px; background:rgba(10,10,20,0.62); padding:16px 18px 10px; }
@@ -616,7 +618,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.2</span>
+      <span class="version-tag">v3.3</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1906,7 +1908,7 @@ function tourColor(t) {
   const i = (newsRaw.tournaments || []).indexOf(t);
   return TOUR_COLORS[(i < 0 ? 0 : i) % TOUR_COLORS.length];
 }
-function tourCard(t, today) {
+function tourCard(t, today, wide) {
   const entries = Array.isArray(t.entries) ? t.entries : [];
   const isToday = !!(t.date && today >= t.date && today <= (t.until || t.date));
   const cells = entries.map(e => `
@@ -1915,7 +1917,7 @@ function tourCard(t, today) {
         <div class="t-ent-sub">${e.belt ? `<span class="t-belt" title="${esc(e.belt)}帯">${esc(e.belt)}</span>` : ''}${esc(e.cls || '')}</div>
       </div>`).join('');
   return `
-    <section class="t-card" style="--tc:${esc(tourColor(t))}">
+    <section class="t-card${wide ? ' wide' : ''}" style="--tc:${esc(tourColor(t))}">
       <div class="t-head">
         <div class="t-title">${t.org ? `<span class="t-org">${esc(t.org)}</span>` : ''}<div>${escBr(t.short || t.name)}${isToday ? '<span class="n-today">TODAY</span>' : ''}</div></div>
         <div class="t-meta"><div>${esc(t.date_label || '')}</div>${t.venue ? '<div>' + esc(t.venue) + '</div>' : ''}</div>
@@ -1928,7 +1930,16 @@ function renderTournamentSlide() {
   const a = newsItems();
   // 開催日が近い順に、全部を縦1列に並べる
   const all = a.tournaments.slice().sort((x, y) => String(x.date || '9999').localeCompare(String(y.date || '9999')));
-  const list = all.slice(0, TOUR_MAX - 1);   // 常に1ページ。カードは開催日が近い最大6大会（右端の1枠は参加予定大会の一覧に使う）
+  const first = all.slice(0, TOUR_MAX - 1);   // 常に1ページ。カードは開催日が近い最大6大会（右端の1枠は参加予定大会の一覧に使う）
+  // 出場者が多い大会（9名以上）は、横幅2枠ぶんに広げて名前を2列で全員見せる。そのぶん「次の大会」のカード1枚は表示しない（右の一覧には載る）
+  const WIDE_MIN = 9;
+  const list = [], wideSet = new Set();
+  for (let i = 0; i < first.length; i++) {
+    const t = first[i];
+    list.push(t);
+    if ((Array.isArray(t.entries) ? t.entries.length : 0) >= WIDE_MIN) { wideSet.add(t); i++; }
+  }
+  const units = list.reduce((n, t) => n + (wideSet.has(t) ? 2 : 1), 0);
   const sideRows = all.map(t => { const n = Array.isArray(t.entries) ? t.entries.length : 0; return n ? `
       <div class="t-side-row" style="--tc:${esc(tourColor(t))}"><div class="t-side-name">${esc(String(t.short || t.name).replace(/\n/g, ''))}</div><div class="t-side-date">${esc(t.date_label || '')}</div><div class="t-side-cnt">${n}<small>名</small></div></div>` : ''; }).join('');
   const side = sideRows ? `<aside class="t-side"><div class="t-side-in"><div class="t-side-h">参加予定の大会</div><div class="t-side-hsub">UPCOMING</div>${sideRows}</div></aside>` : '';
@@ -1937,7 +1948,7 @@ function renderTournamentSlide() {
   const main = document.getElementById('pcMain');
   main.innerHTML = `
     <div class="t-wrap single${side ? ' with-side' : ''}">
-      <div class="t-col" style="--n:${Math.min(list.length, 8) || 1}">${list.map(t => tourCard(t, a.today)).join('')}</div>${side}
+      <div class="t-col" style="--n:${Math.min(units, 8) || 1}">${list.map(t => tourCard(t, a.today, wideSet.has(t))).join('')}</div>${side}
     </div>${list.length ? `<div class="t-apply"><img src="qr-asjjf.svg" alt="">
       <div><div class="t-apply-cap">大会のお申し込みは<br>こちらから</div><div class="t-apply-sub">ASJJF 公式サイト<br>Inscrição nos torneios</div><div class="t-apply-url">asjjf.org</div></div></div>` : ''}${note}`;
   // 右の「参加予定の大会」一覧：QRに被らない高さに収まるまで縮める
