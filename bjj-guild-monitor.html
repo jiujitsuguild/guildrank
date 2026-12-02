@@ -99,7 +99,7 @@ body::before {
 .last-upd     { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--muted); }
 .next-fetch   { font-family:'Cinzel',serif; font-size:11px; letter-spacing:2px; color:var(--muted); }
 .bar-wrap { width:180px; height:3px; background:var(--border); border-radius:2px; overflow:hidden; }
-.bar-fill { height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); border-radius:2px; width:0%; transition:width 1s linear; }
+.bar-fill { height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); border-radius:2px; width:100%; transform:scaleX(0); transform-origin:left center; transition:transform 1s linear; }   /* ★軽量化：幅ではなく transform で伸ばす */
 .slide-indicator { display:flex; align-items:center; gap:8px; }
 .s-pip { width:8px; height:8px; border-radius:50%; border:1px solid var(--border); transition:all 0.4s ease; }
 .s-pip.adult-on  { background:var(--gold);   border-color:var(--gold); }
@@ -107,7 +107,7 @@ body::before {
 .s-pip.kids-b-on { background:var(--kids-b); border-color:var(--kids-b); }
 .s-pip.off       { background:transparent; }
 .slide-bar-wrap { width:160px; height:2px; background:var(--border); border-radius:2px; overflow:hidden; }
-.slide-bar { height:100%; border-radius:2px; width:0%; }
+.slide-bar { height:100%; border-radius:2px; width:100%; transform:scaleX(0); transform-origin:left center; }
 .slide-bar.adult  { background:linear-gradient(90deg,var(--gold-dim),var(--gold)); }
 .slide-bar.kids-a { background:linear-gradient(90deg,var(--kids-a-dim),var(--kids-a)); }
 .slide-bar.kids-b { background:linear-gradient(90deg,var(--kids-b-dim),var(--kids-b)); }
@@ -401,10 +401,11 @@ html.force-pc .conn-badge { top:auto; left:50%; bottom:14px; transform:translate
 .t-icon { font-size:13px; }
 .t-low  { color:#8090b0; border-color:rgba(128,144,176,0.35); background:rgba(128,144,176,0.07); }
 .t-mid  { color:#70a8e0; border-color:rgba(80,140,210,0.45);  background:rgba(80,140,210,0.08);  box-shadow:0 0 10px rgba(80,140,210,0.2); }
-.t-high { color:var(--gold-light); border-color:rgba(212,168,76,0.75); background:rgba(212,168,76,0.11); animation:highPulse 2.5s ease-in-out infinite; }
-.t-high::after { content:''; position:absolute; top:0; left:-100%; width:55%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); animation:shimmer 2.4s ease-in-out infinite; }
-@keyframes highPulse { 0%,100%{box-shadow:0 0 10px rgba(212,168,76,0.35);} 50%{box-shadow:0 0 28px rgba(212,168,76,0.8),0 0 50px rgba(212,168,76,0.25);} }
-@keyframes shimmer { 0%{left:-60%;} 100%{left:140%;} }
+.t-high { color:var(--gold-light); border-color:rgba(212,168,76,0.75); background:rgba(212,168,76,0.11); box-shadow:0 0 10px rgba(212,168,76,0.35); }
+.t-high::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 14px rgba(240,208,112,0.55); opacity:0; animation:highPulse 2.5s ease-in-out infinite; }   /* ★軽量化：光の強弱は opacity で */
+.t-high::after { content:''; position:absolute; top:0; left:-60%; width:55%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent); animation:shimmer 2.4s ease-in-out infinite; }
+@keyframes highPulse { 0%,100%{opacity:0;} 50%{opacity:1;} }
+@keyframes shimmer { 0%{transform:translateX(0);} 100%{transform:translateX(360%);} }   /* ★軽量化：left ではなく transform で動かす（毎フレームのレイアウト計算をなくす） */
 
 /* 帯バッジ */
 .b-badge { display:inline-flex; align-items:center; gap:5px; padding:4px 12px 4px 9px; border-radius:2px; border:1px solid; font-size:13px; letter-spacing:1px; font-weight:700; text-transform:uppercase; }
@@ -451,8 +452,9 @@ html.force-pc .conn-badge { top:auto; left:50%; bottom:14px; transform:translate
 .overlay.show { opacity:1; }
 .ov-title { font-family:'Cinzel',serif; font-size:26px; letter-spacing:7px; color:var(--gold); text-transform:uppercase; }
 .ov-bar-wrap { width:360px; height:2px; background:var(--border); border-radius:2px; overflow:hidden; }
-.ov-bar { height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold-light)); border-radius:2px; animation:ovAnim 1.6s ease-in-out infinite; }
-@keyframes ovAnim { 0%{width:0%;margin-left:0} 50%{width:60%} 100%{width:0%;margin-left:100%} }
+.ov-bar { height:100%; width:40%; background:linear-gradient(90deg,var(--gold-dim),var(--gold-light)); border-radius:2px; }
+.overlay.show .ov-bar { animation:ovAnim 1.6s ease-in-out infinite; }   /* ★軽量化：表示中のときだけ動かす */
+@keyframes ovAnim { 0%{transform:translateX(-100%);} 100%{transform:translateX(250%);} }
 
 /* =====================================================================
    スマホUI
@@ -488,7 +490,7 @@ html.force-pc body { overflow:hidden !important; }
 .mcp-info span { color:var(--gold); font-weight:700; }
 .mcp-btn { width:100%; padding:14px; background:linear-gradient(135deg,var(--gold-light),var(--gold)); border:none; border-radius:3px; cursor:pointer; font-family:'Cinzel',serif; font-size:14px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--bg); transition:all 0.2s; position:relative; overflow:hidden; }
 .mcp-btn:active { transform:scale(0.98); }
-.mcp-btn::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); animation:shimmer 2.4s ease-in-out infinite; }
+.mcp-btn::after { content:''; position:absolute; top:0; left:-60%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent); animation:shimmer 2.4s ease-in-out infinite; }
 .mcp-btn:disabled { opacity:0.5; cursor:not-allowed; }
 
 /* 汎用チェックインボタン（IDなしの場合） */
@@ -618,7 +620,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.5</span>
+      <span class="version-tag">v3.6</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1435,7 +1437,6 @@ function renderPCSlide(cat) {
   if (pipTour) { pipTour.style.display = SLIDES.some(isTour) ? '' : 'none'; pipTour.className = 's-pip '+(isTour(cat)?'tour-on':'off'); }
   const sb = document.getElementById('slideBar');
   sb.className='slide-bar '+(cat==='adult'?'adult':cat==='kids_a'?'kids-a':cat==='kids_b'?'kids-b':cat==='news'?'news':'tour');
-  sb.style.width='0%';
   // ヘッダーの見出し／月ラベルをスライドに合わせる（お知らせ・大会の間はランキング用の「月」表示を隠す）
   const ttl = document.querySelector('.hdr-title'); if (ttl) ttl.textContent = (cat==='news' ? 'Guild News' : isTour(cat) ? 'Tournaments' : 'Guild Ranking');
   const mchip = document.querySelector('.month-chip'); if (mchip) mchip.style.visibility = (cat==='news' || isTour(cat) ? 'hidden' : 'visible');
@@ -1501,19 +1502,16 @@ function renderPCSlide(cat) {
 }
 
 function startSlideProgress(cat) {
-  if (slideRaf) cancelAnimationFrame(slideRaf);
-  slideStart=null;
+  // ★軽量化：進捗バーは毎フレームのJS更新ではなく、CSSのトランジション1回で伸ばす。切り替えはタイマー1本
+  if (slideRaf) clearTimeout(slideRaf);
   const dur = (cat==='news') ? NEWS_SLIDE_INTERVAL_MS : (isTour(cat)) ? TOUR_SLIDE_INTERVAL_MS : SLIDE_INTERVAL_MS;   // スライドごとの表示時間
-  function animate(ts) {
-    if (!slideStart) slideStart=ts;
-    const elapsed=ts-slideStart;
-    const pct=Math.min((elapsed/dur)*100,100);
-    const bar=document.getElementById('slideBar');
-    if (bar) bar.style.width=pct+'%';
-    if (elapsed<dur) { slideRaf=requestAnimationFrame(animate); }
-    else { toggleSlide(); }
+  const bar=document.getElementById('slideBar');
+  if (bar) {
+    bar.style.transition='none'; bar.style.transform='scaleX(0)';
+    void bar.offsetWidth;
+    bar.style.transition=`transform ${dur}ms linear`; bar.style.transform='scaleX(1)';
   }
-  slideRaf=requestAnimationFrame(animate);
+  slideRaf=setTimeout(toggleSlide, dur);
 }
 function toggleSlide() {
   slideIndex=(slideIndex+1)%SLIDES.length;
@@ -1722,7 +1720,7 @@ function tickFetch() {
   const remain=Math.max(0,FETCH_INTERVAL_MS-fetchElapsed);
   const rm=Math.floor(remain/60000); const rs=Math.floor((remain%60000)/1000);
   const ne=document.getElementById('pcNextFetch'); if(ne) ne.textContent=`Next: ${rm}:${String(rs).padStart(2,'0')}`;
-  const fb=document.getElementById('fetchBar');    if(fb) fb.style.width=Math.min((fetchElapsed/FETCH_INTERVAL_MS)*100,100)+'%';
+  const fb=document.getElementById('fetchBar');    if(fb) fb.style.transform='scaleX('+Math.min(fetchElapsed/FETCH_INTERVAL_MS,1)+')';
 }
 setInterval(tickFetch,1000);
 
@@ -2012,8 +2010,13 @@ fetchData();
     const text = await res.text();
     // 正常なモニターHTMLであること（途中切れ・エラーページを除外）
     if (!text.includes('id="pcScreen"') || !text.trim().endsWith('</html>')) throw new Error('incomplete html');
+    // 古い版への「巻き戻り」を防ぐ：取ってきたHTMLの版が今の版より古ければ、差分なし扱いにする
+    const vNew = verOf(text), vCur = verOf(document.documentElement.outerHTML);
+    if (vNew && vCur && cmpVer(vNew, vCur) < 0) return baselineHash;
     return hashText(text);
   }
+  function verOf(t) { const m = /version-tag">v([0-9.]+)</.exec(t); return m ? m[1] : null; }
+  function cmpVer(a, b) { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; } return 0; }
   async function checkUpdate() {
     if (!isMonitor()) return;
     try {
@@ -2090,105 +2093,89 @@ fetchData();
 </script>
 <!-- 🏆 GUILD CUP 当日バナー ここまで -->
 
-<!-- 🎄 CHRISTMAS（期間限定）— 12/1〜12/26(JST)の間だけ、モニターに雪・イルミネーション・ヘッダー表示を重ねる。
+<!-- 🎄 CHRISTMAS（期間限定）— 12/1〜12/26(JST)の間だけ、モニターをクリスマス版にする（壁紙・雪・電飾・ヘッダー表示・BGM追加）。
      期間外は何も起きない（自動で通常表示に戻る）。確認用：URLに ?xmas=1 で強制表示、?xmas=0 で強制非表示。
+     ・ON/OFFは「日付」だけで決める（画面幅などで途中で切り替わらないように）。日付が変わったときだけ判定し直す。
+     ・軽量化：雪と電飾はCSSアニメーション（毎フレームのJS描画なし）。壁紙の暗さは画像に焼き込み済み（重ね塗りなし）。
      不要になったらこのブロックごと削除してOK。 -->
+<style id="xmasStyle">
+  html.xm-on .scale-wrapper { background-image:url('guild-bg-xmas.jpg'); }
+  #xmasLayer { position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; display:none; }
+  html.xm-on #xmasLayer { display:block; }
+  .xm-wire { position:absolute; top:0; left:0; width:1920px; height:40px; }
+  .xm-grp { position:absolute; inset:0; animation:xmTw 3.6s ease-in-out infinite; }
+  .xm-grp.g2 { animation-delay:-1.2s; } .xm-grp.g3 { animation-delay:-2.4s; }
+  .xm-bulb { position:absolute; width:11px; height:15px; margin-left:-5px; border-radius:50% 50% 55% 55%; }
+  .xm-bulb::before { content:''; position:absolute; left:2px; top:-5px; width:7px; height:6px; background:#2a2a2a; border-radius:1px; }
+  @keyframes xmTw { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+  .xm-flake { position:absolute; top:-12px; border-radius:50%; background:#fff; animation:xmFall linear infinite; }
+  @keyframes xmFall { from { transform:translate3d(0,0,0); } to { transform:translate3d(var(--dx),1100px,0); } }
+  html.xm-on .season-chip { border-color:rgba(196,30,30,.75); background:linear-gradient(135deg,rgba(196,30,30,.22),rgba(212,168,76,.08)); }
+  .xm-tag { position:absolute; left:50%; bottom:78px; transform:translateX(-50%); font-family:'Cinzel','Noto Sans JP',serif; letter-spacing:6px; font-size:15px; color:#f0d070; text-shadow:0 0 14px rgba(196,30,30,.65); white-space:nowrap; opacity:.9; }
+</style>
 <script>
 (function () {
   const XMAS_FROM = '2026-12-01', XMAS_TO = '2026-12-26';   // 表示する期間（日本時間・両端を含む）
-  const XMAS_LIVE = true;                                    // true：期間中は自動で表示。false にすると ?xmas=1 のときだけ表示（デモ）
-  const FLAKES = 46;                                          // 雪の数（TVの負荷を抑えるため少なめ）
+  const FLAKES = 34;                                          // 雪の数（TVの負荷を抑えるため少なめ）
+  const BULBS = ['#c41e1e', '#f0d070', '#fff3d0', '#3f9a62'];
 
   function jstDate() {
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
     catch (e) { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
   }
-  const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
-  const q = new URLSearchParams(location.search).get('xmas');
+  const qs = new URLSearchParams(location.search), q = qs.get('xmas');
   function shouldShow() {
     if (q === '0') return false;
     if (q === '1') return true;
-    if (!XMAS_LIVE || !isMonitor()) return false;
     const d = jstDate(); return d >= XMAS_FROM && d <= XMAS_TO;
   }
-
-  const css = `
-  #xmasLayer { position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
-  #xmasLayer canvas { position:absolute; inset:0; width:100%; height:100%; }
-  /* 壁紙の上に重ねる暗い膜：表や文字（時計・フッター・QR）が読めるよう、上下と右下を特に暗くする */
-  .scale-wrapper.xm-on::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
-    background:
-      linear-gradient(180deg, rgba(5,8,18,.92) 0, rgba(5,8,18,.78) 110px, rgba(5,8,18,0) 190px),
-      linear-gradient(0deg, rgba(5,8,18,.92) 0, rgba(5,8,18,.7) 60px, rgba(5,8,18,0) 150px),
-      radial-gradient(ellipse 520px 380px at 94% 92%, rgba(5,8,18,.6), rgba(5,8,18,0) 100%),
-      rgba(5,8,18,.38); }
-  .xm-wire { position:absolute; top:0; left:0; width:1920px; height:46px; }
-  .xm-bulb { position:absolute; width:11px; height:15px; margin-left:-5px; border-radius:50% 50% 55% 55%; animation:xmTw 3.6s ease-in-out infinite; }
-  .xm-bulb::before { content:''; position:absolute; left:2px; top:-5px; width:7px; height:6px; background:#2a2a2a; border-radius:1px; }
-  @keyframes xmTw { 0%,100% { opacity:1; } 50% { opacity:.38; } }
-  .season-chip.xm { border-color:rgba(196,30,30,.75) !important; background:linear-gradient(135deg,rgba(196,30,30,.22),rgba(212,168,76,.08)) !important; }
-  .xm-tag { position:absolute; left:50%; bottom:78px; transform:translateX(-50%); font-family:'Cinzel','Noto Sans JP',serif; letter-spacing:6px; font-size:15px; color:var(--gold-light,#f0d070); text-shadow:0 0 14px rgba(196,30,30,.65); white-space:nowrap; opacity:.9; }
-  `;
-  const BG = 'guild-bg-xmas.jpg';
-  const BULBS = ['#c41e1e', '#f0d070', '#fff3d0', '#3f9a62'];
+  window.guildXmasOn = shouldShow;   // BGMなど、ほかの処理から「いまクリスマス中か」を参照するための窓口
 
   function build() {
-    const screen = document.getElementById('pcScreen'); if (!screen || document.getElementById('xmasLayer')) return;
-    const st = document.createElement('style'); st.id = 'xmasStyle'; st.textContent = css; document.head.appendChild(st);
-    const wrap = document.getElementById('scaleWrapper'); if (wrap) { wrap.classList.add('xm-on'); wrap.dataset.bg0 = wrap.style.backgroundImage || ''; wrap.style.backgroundImage = "url('" + BG + "')"; }
+    const screen = document.getElementById('pcScreen');
+    if (!screen || document.getElementById('xmasLayer')) return;
     const L = document.createElement('div'); L.id = 'xmasLayer';
-    // イルミネーション（上辺にゆるく垂らした電飾）
+    let h = '';
+    // 電飾：上辺にゆるく垂らしたコード＋電球。点滅は3グループ単位（アニメーションする層を3つに抑える）
     const N = 9, W = 1920, seg = W / N, sag = 11;
     let d = 'M0,2';
     for (let i = 0; i < N; i++) d += ` Q${(i + .5) * seg},${2 + sag * 2} ${(i + 1) * seg},2`;
-    L.insertAdjacentHTML('beforeend', `<svg class="xm-wire" viewBox="0 0 ${W} 46"><path d="${d}" fill="none" stroke="#1d2a22" stroke-width="2.2"/></svg>`);
+    h += `<svg class="xm-wire" viewBox="0 0 ${W} 40"><path d="${d}" fill="none" stroke="#1d2a22" stroke-width="2.2"/></svg>`;
+    const groups = ['', '', ''];
     let k = 0;
-    for (let i = 0; i < N; i++) for (let j = 1; j <= 5; j++) {
-      const t = j / 6, x = (i + t) * seg, y = 2 + 2 * sag * t * (1 - t) * 2 * 0.5 * 2 / 2 * 1; // 二次ベジェ上のおおよその位置
-      const yy = 2 + (2 * (1 - t) * t * (2 + sag * 2 - 2));
-      const c = BULBS[k % BULBS.length];
-      const b = document.createElement('div'); b.className = 'xm-bulb';
-      b.style.cssText = `left:${x}px;top:${yy + 1}px;background:${c};box-shadow:0 0 12px 3px ${c}99;animation-delay:${(k % 7) * .45}s`; L.appendChild(b); k++;
+    for (let i = 0; i < N; i++) for (let j = 1; j <= 5; j++, k++) {
+      const t = j / 6, x = (i + t) * seg, y = 2 + 2 * (1 - t) * t * sag * 2, c = BULBS[k % BULBS.length];
+      groups[k % 3] += `<div class="xm-bulb" style="left:${x.toFixed(0)}px;top:${(y + 1).toFixed(0)}px;background:${c};box-shadow:0 0 12px 3px ${c}99"></div>`;
     }
-    // 雪
-    const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; L.appendChild(cv);
+    h += groups.map((g, i) => `<div class="xm-grp g${i + 1}">${g}</div>`).join('');
+    // 雪：CSSで落とす（JSの毎フレーム処理なし）
+    for (let i = 0; i < FLAKES; i++) {
+      const r = 2 + Math.random() * 5, dur = 22 + Math.random() * 26;
+      h += `<div class="xm-flake" style="left:${(Math.random() * 1920).toFixed(0)}px;width:${r.toFixed(1)}px;height:${r.toFixed(1)}px;opacity:${(.35 + Math.random() * .5).toFixed(2)};--dx:${(Math.random() * 80 - 40).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s"></div>`;
+    }
+    L.innerHTML = h;
     screen.appendChild(L);
-    const ctx = cv.getContext('2d');
-    const fl = Array.from({ length: FLAKES }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: 1.4 + Math.random() * 3.2, v: 18 + Math.random() * 34, a: .35 + Math.random() * .5, p: Math.random() * 6.28, s: .4 + Math.random() * .8 }));
-    let last = 0;
-    function tick(ts) {
-      if (!document.getElementById('xmasLayer')) return;
-      requestAnimationFrame(tick);
-      if (document.hidden || ts - last < 40) return;   // 約25fps
-      const dt = Math.min(.1, (ts - last) / 1000); last = ts;
-      ctx.clearRect(0, 0, 1920, 1080);
-      for (const f of fl) {
-        f.y += f.v * dt; f.p += f.s * dt; f.x += Math.sin(f.p) * 14 * dt;
-        if (f.y > 1090) { f.y = -8; f.x = Math.random() * 1920; }
-        ctx.globalAlpha = f.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    requestAnimationFrame(tick);
-    // 12/24・12/25 は下にひとこと
-    const d0 = q === '1' ? (new URLSearchParams(location.search).get('xmasday') || jstDate()) : jstDate();
-    if (d0 === '2026-12-24' || d0 === '2026-12-25' || q === '1' && new URLSearchParams(location.search).get('xmasday') === 'eve') {
-      const tag = document.createElement('div'); tag.className = 'xm-tag'; tag.textContent = '✦  MERRY CHRISTMAS  ✦'; L.appendChild(tag);
+  }
+  let tagDay = null;
+  function apply() {
+    const on = shouldShow(), root = document.documentElement;
+    root.classList.toggle('xm-on', on);
+    const chip = document.querySelector('.season-chip'), n = chip && chip.firstChild;
+    if (n && n.nodeType === 3) n.nodeValue = on ? '✦ Merry Christmas 2026' : '⚔ Season 2026';
+    if (on) build();
+    // 12/24・12/25 は下にひとこと（確認用：?xmas=1&xmasday=eve）
+    const L = document.getElementById('xmasLayer');
+    const day = jstDate(), showTag = on && (day === '2026-12-24' || day === '2026-12-25' || (q === '1' && qs.get('xmasday') === 'eve'));
+    if (L && showTag !== tagDay) {
+      const old = L.querySelector('.xm-tag'); if (old) old.remove();
+      if (showTag) L.insertAdjacentHTML('beforeend', '<div class="xm-tag">✦  MERRY CHRISTMAS  ✦</div>');
+      tagDay = showTag;
     }
   }
-  // ヘッダーのチップ表記（ランキング更新で書き換えられるため、定期的に整える）
-  function tune() {
-    const chip = document.querySelector('.season-chip'); if (!chip) return;
-    chip.classList.add('xm');
-    const n = chip.firstChild; if (n && n.nodeType === 3 && n.nodeValue.indexOf('Christmas') < 0) n.nodeValue = '✦ Merry Christmas 2026';
-  }
-  function sync() {
-    const on = shouldShow(), el = document.getElementById('xmasLayer');
-    if (on) { build(); tune(); }
-    else if (el) { el.remove(); const w = document.getElementById('scaleWrapper'); if (w) { w.classList.remove('xm-on'); w.style.backgroundImage = w.dataset.bg0 || ''; } const s = document.getElementById('xmasStyle'); if (s) s.remove(); const chip = document.querySelector('.season-chip'); if (chip) { chip.classList.remove('xm'); const n = chip.firstChild; if (n && n.nodeType === 3) n.nodeValue = '⚔ Season 2026'; } }
-  }
-  window.guildXmasOn = shouldShow;   // BGMなど、ほかの処理から「いまクリスマス中か」を参照するための窓口
-  sync(); setInterval(sync, 60 * 1000);
+  // 判定し直すのは日付が変わったときだけ（途中でON/OFFが揺れないように）
+  let lastDay = null;
+  function check() { const d = jstDate(); if (d !== lastDay) { lastDay = d; apply(); } }
+  check(); setInterval(check, 60 * 1000);
 })();
 </script>
 <!-- 🎄 CHRISTMAS ここまで -->
