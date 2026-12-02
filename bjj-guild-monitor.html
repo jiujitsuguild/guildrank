@@ -618,7 +618,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.3</span>
+      <span class="version-tag">v3.4</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2185,5 +2185,103 @@ fetchData();
 })();
 </script>
 <!-- 🎵 GUILD BGM ここまで -->
+<!-- 🎄 CHRISTMAS（期間限定）— 12/1〜12/26(JST)の間だけ、モニターに雪・イルミネーション・ヘッダー表示を重ねる。
+     期間外は何も起きない（自動で通常表示に戻る）。確認用：URLに ?xmas=1 で強制表示、?xmas=0 で強制非表示。
+     不要になったらこのブロックごと削除してOK。 -->
+<script>
+(function () {
+  const XMAS_FROM = '2026-12-01', XMAS_TO = '2026-12-26';   // 表示する期間（日本時間・両端を含む）
+  const XMAS_LIVE = false;                                   // false の間は ?xmas=1 のときだけ表示（デモ）。true にすると期間中は自動で表示
+  const FLAKES = 46;                                          // 雪の数（TVの負荷を抑えるため少なめ）
+
+  function jstDate() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  }
+  const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
+  const q = new URLSearchParams(location.search).get('xmas');
+  function shouldShow() {
+    if (q === '0') return false;
+    if (q === '1') return true;
+    if (!XMAS_LIVE || !isMonitor()) return false;
+    const d = jstDate(); return d >= XMAS_FROM && d <= XMAS_TO;
+  }
+
+  const css = `
+  #xmasLayer { position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
+  #xmasLayer canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .xm-glow { position:absolute; border-radius:50%; }
+  .xm-wire { position:absolute; top:0; left:0; width:1920px; height:46px; }
+  .xm-bulb { position:absolute; width:11px; height:15px; margin-left:-5px; border-radius:50% 50% 55% 55%; animation:xmTw 3.6s ease-in-out infinite; }
+  .xm-bulb::before { content:''; position:absolute; left:2px; top:-5px; width:7px; height:6px; background:#2a2a2a; border-radius:1px; }
+  @keyframes xmTw { 0%,100% { opacity:1; } 50% { opacity:.38; } }
+  .season-chip.xm { border-color:rgba(196,30,30,.75) !important; background:linear-gradient(135deg,rgba(196,30,30,.22),rgba(212,168,76,.08)) !important; }
+  .xm-tag { position:absolute; left:50%; bottom:78px; transform:translateX(-50%); font-family:'Cinzel','Noto Sans JP',serif; letter-spacing:6px; font-size:15px; color:var(--gold-light,#f0d070); text-shadow:0 0 14px rgba(196,30,30,.65); white-space:nowrap; opacity:.9; }
+  `;
+  const BULBS = ['#c41e1e', '#f0d070', '#fff3d0', '#3f9a62'];
+
+  function build() {
+    const screen = document.getElementById('pcScreen'); if (!screen || document.getElementById('xmasLayer')) return;
+    const st = document.createElement('style'); st.id = 'xmasStyle'; st.textContent = css; document.head.appendChild(st);
+    const L = document.createElement('div'); L.id = 'xmasLayer';
+    // 背景のやわらかい光（暖色）
+    [[ -180, -160, 620, 'rgba(196,30,30,.20)'], [1500, -200, 700, 'rgba(240,208,112,.14)'], [ -120, 760, 560, 'rgba(240,208,112,.10)'], [1560, 800, 560, 'rgba(196,30,30,.14)']].forEach(([x, y, s, c]) => {
+      const g = document.createElement('div'); g.className = 'xm-glow';
+      g.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:radial-gradient(circle,${c},transparent 68%)`; L.appendChild(g);
+    });
+    // イルミネーション（上辺にゆるく垂らした電飾）
+    const N = 9, W = 1920, seg = W / N, sag = 11;
+    let d = 'M0,2';
+    for (let i = 0; i < N; i++) d += ` Q${(i + .5) * seg},${2 + sag * 2} ${(i + 1) * seg},2`;
+    L.insertAdjacentHTML('beforeend', `<svg class="xm-wire" viewBox="0 0 ${W} 46"><path d="${d}" fill="none" stroke="#1d2a22" stroke-width="2.2"/></svg>`);
+    let k = 0;
+    for (let i = 0; i < N; i++) for (let j = 1; j <= 5; j++) {
+      const t = j / 6, x = (i + t) * seg, y = 2 + 2 * sag * t * (1 - t) * 2 * 0.5 * 2 / 2 * 1; // 二次ベジェ上のおおよその位置
+      const yy = 2 + (2 * (1 - t) * t * (2 + sag * 2 - 2));
+      const c = BULBS[k % BULBS.length];
+      const b = document.createElement('div'); b.className = 'xm-bulb';
+      b.style.cssText = `left:${x}px;top:${yy + 1}px;background:${c};box-shadow:0 0 12px 3px ${c}99;animation-delay:${(k % 7) * .45}s`; L.appendChild(b); k++;
+    }
+    // 雪
+    const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; L.appendChild(cv);
+    screen.appendChild(L);
+    const ctx = cv.getContext('2d');
+    const fl = Array.from({ length: FLAKES }, () => ({ x: Math.random() * 1920, y: Math.random() * 1080, r: 1.4 + Math.random() * 3.2, v: 18 + Math.random() * 34, a: .35 + Math.random() * .5, p: Math.random() * 6.28, s: .4 + Math.random() * .8 }));
+    let last = 0;
+    function tick(ts) {
+      if (!document.getElementById('xmasLayer')) return;
+      requestAnimationFrame(tick);
+      if (document.hidden || ts - last < 40) return;   // 約25fps
+      const dt = Math.min(.1, (ts - last) / 1000); last = ts;
+      ctx.clearRect(0, 0, 1920, 1080);
+      for (const f of fl) {
+        f.y += f.v * dt; f.p += f.s * dt; f.x += Math.sin(f.p) * 14 * dt;
+        if (f.y > 1090) { f.y = -8; f.x = Math.random() * 1920; }
+        ctx.globalAlpha = f.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(tick);
+    // 12/24・12/25 は下にひとこと
+    const d0 = q === '1' ? (new URLSearchParams(location.search).get('xmasday') || jstDate()) : jstDate();
+    if (d0 === '2026-12-24' || d0 === '2026-12-25' || q === '1' && new URLSearchParams(location.search).get('xmasday') === 'eve') {
+      const tag = document.createElement('div'); tag.className = 'xm-tag'; tag.textContent = '✦  MERRY CHRISTMAS  ✦'; L.appendChild(tag);
+    }
+  }
+  // ヘッダーのチップ表記（ランキング更新で書き換えられるため、定期的に整える）
+  function tune() {
+    const chip = document.querySelector('.season-chip'); if (!chip) return;
+    chip.classList.add('xm');
+    const n = chip.firstChild; if (n && n.nodeType === 3 && n.nodeValue.indexOf('Christmas') < 0) n.nodeValue = '✦ Merry Christmas 2026';
+  }
+  function sync() {
+    const on = shouldShow(), el = document.getElementById('xmasLayer');
+    if (on) { build(); tune(); }
+    else if (el) { el.remove(); const s = document.getElementById('xmasStyle'); if (s) s.remove(); const chip = document.querySelector('.season-chip'); if (chip) { chip.classList.remove('xm'); const n = chip.firstChild; if (n && n.nodeType === 3) n.nodeValue = '⚔ Season 2026'; } }
+  }
+  sync(); setInterval(sync, 60 * 1000);
+})();
+</script>
+<!-- 🎄 CHRISTMAS ここまで -->
 </body>
 </html>
