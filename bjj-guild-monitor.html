@@ -620,7 +620,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.6</span>
+      <span class="version-tag">v3.7</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2193,7 +2193,7 @@ fetchData();
     { src: 'guild-bgm-2.mp3', gain: 0.78 },  // 少し前向き（-2.2dB 補正）
     { src: 'guild-bgm-3.mp3', gain: 0.81 },  // 静かめ（-1.8dB 補正）
   ];
-  const XMAS_TRACK = { src: 'guild-bgm-xmas.mp3', gain: 0.85 };   // クリスマス期間（12/1〜12/26）だけ、シャッフルに2枠ぶん加わる（約4割がこの曲）
+  const XMAS_TRACK = { src: 'guild-bgm-xmas.mp3', gain: 0.85 };   // クリスマス期間（12/1〜12/26）は、この曲だけを流す（期間外は通常の3曲のシャッフル）
   const BASE_VOLUME = 0.35;   // 常時流しっぱなしなので控えめに（受付での会話や指導の声を邪魔しない）
 
   // ---- 表示条件：モニター/TV表示のときだけ（スマホのチェックイン画面では鳴らさない） ----
@@ -2205,7 +2205,7 @@ fetchData();
   function nextTrack() {
     if (queue.length === 0) {
       queue = TRACKS.slice();
-      if (window.guildXmasOn && window.guildXmasOn()) queue.push(XMAS_TRACK, XMAS_TRACK);
+      if (window.guildXmasOn && window.guildXmasOn()) queue = [XMAS_TRACK];   // クリスマス期間中は、クリスマスの曲だけを繰り返し流す
       for (let i = queue.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [queue[i], queue[j]] = [queue[j], queue[i]];
