@@ -91,7 +91,7 @@
    "sub_pt": "Seoi nage ②"
   }
  ],
- "tournaments_note": "2026.12.01 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.12.03 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -194,6 +194,11 @@
      "name": "山田 縁",
      "belt": "白",
      "cls": "キッズ3 フェザー級"
+    },
+    {
+     "name": "荻野 永和",
+     "belt": "白",
+     "cls": "キッズ4 ライト級"
     }
    ]
   },
