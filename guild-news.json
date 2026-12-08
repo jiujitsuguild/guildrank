@@ -381,6 +381,32 @@
    ]
   },
   {
+   "name": "XIV Copa Dumau De Jiu Jitsu 2027（Gi）",
+   "short": "コパ・\nドゥマウ",
+   "date_label": "2027/2/13(土)・14(日)",
+   "venue": "愛知県武道館（名古屋市）",
+   "date": "2027-02-13",
+   "until": "2027-02-14",
+   "entries": [
+    {
+     "name": "諸岡 伸",
+     "belt": "青",
+     "cls": "マスター30 フェザー級"
+    },
+    {
+     "name": "近藤 匠晟",
+     "belt": "白",
+     "cls": "キッズ4 ライトフェザー級"
+    },
+    {
+     "name": "近藤 愛梛",
+     "belt": "白",
+     "cls": "キッズ5 ルースター級",
+     "sex": "女子"
+    }
+   ]
+  },
+  {
    "name": "Kansai International Jiu Jitsu Championship 2027（Gi）",
    "short": "関西\nインター\nナショナル",
    "date_label": "2027/3/20(土)",
