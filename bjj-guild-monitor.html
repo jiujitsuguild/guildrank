@@ -620,7 +620,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.7</span>
+      <span class="version-tag">v3.8</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1899,7 +1899,7 @@ function renderNewsSlide() {
 // ---- 大会エントリー一覧 ----
 //  guild-news.json の tournaments に大会ごとのエントリーを書く。最もエントリーが多い大会を左に大きく、残りを右に積む。
 //  期限(until=最終日、省略時は date)を過ぎると自動で消える。内容が多いときは文字を自動で小さくして収める。
-const BELT_COLORS = { '白': '#e9e9ee', '青': '#3a7bff', '紫': '#9a5cf0', '茶': '#8b5a2b', '黒': '#5a5a64' };
+const BELT_COLORS = { '白': '#e9e9ee', '灰': '#9aa0a8', '青': '#3a7bff', '紫': '#9a5cf0', '茶': '#8b5a2b', '黒': '#5a5a64' };
 const TOUR_COLORS = ['#ff5a4d', '#5a9bff', '#3fd38a', '#f0b93a', '#c08bff', '#4fd4e0', '#ff7fb5', '#ff9f43'];
 function tourColor(t) {
   if (t.color) return t.color;
