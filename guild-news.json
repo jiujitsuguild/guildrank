@@ -91,7 +91,7 @@
    "sub_pt": "Seoi nage ②"
   }
  ],
- "tournaments_note": "2026.12.14 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.12.15 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -401,6 +401,12 @@
      "open": true
     },
     {
+     "name": "大平 佳奈",
+     "belt": "青",
+     "cls": "アダルト18 ライトフェザー級",
+     "sex": "女子"
+    },
+    {
      "name": "諸岡 伸",
      "belt": "青",
      "cls": "マスター30 フェザー級"
@@ -415,6 +421,11 @@
      "belt": "白",
      "cls": "キッズ5 ルースター級",
      "sex": "女子"
+    },
+    {
+     "name": "山田 縁",
+     "belt": "白",
+     "cls": "キッズ4 ライトフェザー級"
     }
    ]
   },
@@ -425,6 +436,48 @@
    "venue": "吹田市立武道館（大阪府吹田市）",
    "date": "2027-03-14",
    "until": "2027-03-14",
+   "entries": [
+    {
+     "name": "大須賀 愛虎",
+     "belt": "灰",
+     "cls": "キッズ5 ミドル級"
+    },
+    {
+     "name": "大須賀 愛琳",
+     "belt": "灰",
+     "cls": "キッズ4 ミディアムヘビー級",
+     "sex": "女子"
+    }
+   ]
+  },
+  {
+   "name": "Asia Jiu Jitsu Cup 2027",
+   "short": "アジア\nカップ",
+   "date_label": "2027/3/26(金)〜28(日)",
+   "venue": "駒沢（東京）",
+   "date": "2027-03-26",
+   "until": "2027-03-28",
+   "entries": [
+    {
+     "name": "大須賀 愛虎",
+     "belt": "灰",
+     "cls": "キッズ5 ミドル級"
+    },
+    {
+     "name": "大須賀 愛琳",
+     "belt": "灰",
+     "cls": "キッズ4 ミディアムヘビー級",
+     "sex": "女子"
+    }
+   ]
+  },
+  {
+   "name": "World Jiu Jitsu Tour 2027",
+   "short": "ワールド\nツアー",
+   "date_label": "2027/4/10(土)・11(日)",
+   "venue": "駒沢（東京）",
+   "date": "2027-04-10",
+   "until": "2027-04-11",
    "entries": [
     {
      "name": "大須賀 愛虎",
