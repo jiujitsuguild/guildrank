@@ -91,7 +91,7 @@
    "sub_pt": "Seoi nage ②"
   }
  ],
- "tournaments_note": "2026.12.16 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.12.17 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -468,6 +468,11 @@
      "belt": "灰",
      "cls": "キッズ4 ミディアムヘビー級",
      "sex": "女子"
+    },
+    {
+     "name": "山田 縁",
+     "belt": "白",
+     "cls": "キッズ4 ライトフェザー級"
     }
    ]
   },
