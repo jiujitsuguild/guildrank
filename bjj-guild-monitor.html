@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v3.9</span>
+      <span class="version-tag">v4.0</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -841,7 +841,7 @@ function applyMobileTranslations() {
   });
 }
 const FETCH_INTERVAL_MS = 10 * 1000;  // 10秒ごとに取得（画面の再描画は変化があった時だけ）
-const SLIDE_INTERVAL_MS      = 5 * 1000;    // ランキング（アダルト／Aクラス／Bクラス）の1枚あたりの表示時間
+const SLIDE_INTERVAL_MS      = 10 * 1000;   // ランキング（アダルト／Aクラス／Bクラス）の1枚あたりの表示時間
 const NEWS_SLIDE_INTERVAL_MS = 11 * 1000;    // GUILD NEWS の表示時間
 const TOUR_MAX               = 7;           // 大会は1ページに最大7つ（開催日が近い順）。8つ目以降は、先の大会が終わって空きができたら順に出る
 const isTour = c => c === 'tour';
@@ -1518,12 +1518,28 @@ function startSlideProgress(cat) {
   }
   slideRaf=setTimeout(toggleSlide, dur);
 }
-function toggleSlide() {
-  slideIndex=(slideIndex+1)%SLIDES.length;
+function toggleSlide(step) {
+  slideIndex=(slideIndex+(step===-1?-1:1)+SLIDES.length)%SLIDES.length;
   const main=document.getElementById('pcMain');
   main.style.opacity='0'; main.style.transition='opacity 0.5s ease';
   setTimeout(()=>{renderPCSlide(SLIDES[slideIndex]);main.style.opacity='1';},500);
 }
+// ---- リモコン操作：→・決定ボタンで次の画面、←で前の画面。押したあとは、その画面の表示時間から数え直す ----
+let remoteBusyUntil = 0;
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  const pc = window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
+  if (!pc) return;
+  const k = e.key, c = e.keyCode;
+  const next = k === 'ArrowRight' || k === 'Enter' || k === 'MediaFastForward' || k === 'MediaTrackNext' || c === 39 || c === 13 || c === 23 || c === 66;
+  const prev = k === 'ArrowLeft' || k === 'MediaRewind' || k === 'MediaTrackPrevious' || c === 37;
+  if (!next && !prev) return;
+  e.preventDefault();
+  const now = Date.now(); if (now < remoteBusyUntil) return;   // 連打で画面がちらつかないように0.7秒あける
+  remoteBusyUntil = now + 700;
+  if (slideRaf) { clearTimeout(slideRaf); slideRaf = null; }
+  toggleSlide(prev ? -1 : 1);
+});
 
 // ============================================================
 // スマホ レンダリング
