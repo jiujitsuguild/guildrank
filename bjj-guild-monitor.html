@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.0</span>
+      <span class="version-tag">v4.1</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1539,6 +1539,16 @@ document.addEventListener('keydown', e => {
   remoteBusyUntil = now + 700;
   if (slideRaf) { clearTimeout(slideRaf); slideRaf = null; }
   toggleSlide(prev ? -1 : 1);
+});
+// ---- カーソル式のテレビブラウザ（LogicUI TV Browser など）向け：画面をクリック（決定ボタン）で切り替え。左の端1/4なら前、それ以外は次 ----
+document.addEventListener('click', e => {
+  const pc = window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
+  if (!pc) return;
+  if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea')) return;
+  const now = Date.now(); if (now < remoteBusyUntil) return;
+  remoteBusyUntil = now + 700;
+  if (slideRaf) { clearTimeout(slideRaf); slideRaf = null; }
+  toggleSlide(e.clientX < window.innerWidth / 4 ? -1 : 1);
 });
 
 // ============================================================
