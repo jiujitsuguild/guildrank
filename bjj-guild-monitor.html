@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.2</span>
+      <span class="version-tag">v4.3</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2468,7 +2468,7 @@ fetchData();
     // 節目の人は、混んでいても1人で登場する
     const star = wait.findIndex(i => message(i.m, i.before)[1]);
     const list = star >= 0 ? wait.splice(star, 1) : wait.length >= 3 ? wait.splice(0, 6) : wait.splice(0, 1);
-    try { sc = build({ list, no: list[list.length - 1].no }); } catch (e) { console.error('[entrance]', e); next(); return; }
+    try { sc = build({ list, no: list.length > 1 ? Math.max(...list.map(i => i.today || i.no)) : list[0].no }); } catch (e) { console.error('[entrance]', e); next(); return; }
     root.style.display = 'block'; sound(sc.big);
     let t0 = null;
     const end = () => { root.style.display = 'none'; setTimeout(next, 250); };
@@ -2497,7 +2497,7 @@ fetchData();
       return hit;
     });
     const today = after.filter(m => m.checkedInToday).length;
-    push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1) })), effect ? 3000 : 300);   // 称号・昇格の演出が出るときは、そのあとに
+    push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1), today })), effect ? 3000 : 300);   // 称号・昇格の演出が出るときは、そのあとに
   };
   window.guildEntranceTest = { build: i => { sc = build(i); root.style.display = 'block'; return sc.big; }, draw, chime, DUR };
 
