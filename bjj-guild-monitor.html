@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.1</span>
+      <span class="version-tag">v4.2</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1350,6 +1350,7 @@ async function fetchData(isRefresh = false) {
       document.getElementById('pcScreen').classList.add('fading');
       await sleep(550); showOverlay('refreshOv');
 
+      const beforeMembers = allMembers;
       allMembers = newMembers;
       lastDataSnapshot = newSnapshot;
       if (NFC_MEMBER_ID) {
@@ -1361,6 +1362,7 @@ async function fetchData(isRefresh = false) {
       setLastUpdate();
       renderPC();
       renderMobile();
+      if (typeof window.guildEntrance === 'function') window.guildEntrance(beforeMembers, newMembers);   // チェックインした人の入場演出
       // ★初回が通信失敗だった場合、ここで初めてチェックインを開始する
       if (firstSuccess) initCheckin(true);
     } else {
@@ -2318,5 +2320,199 @@ fetchData();
 </script>
 <!-- 🎵 GUILD BGM ここまで -->
 
+
+<!-- =====================================================================
+     入場演出：チェックインした人が、帯の色の光になってモニターに登場する
+     ・ENTRANCE_ON を true にすると本番で有効。false の間は ?entrance=1 を付けた画面だけ有効
+     ・?demo=entrance でデモを再生（データは変更しない）
+     ===================================================================== -->
+<style>
+#entr { position:fixed; inset:0; z-index:195; display:none; background:radial-gradient(ellipse at 50% 45%,rgba(10,16,34,.93),rgba(2,3,8,.985)); overflow:hidden; pointer-events:none; }
+#entr canvas { position:absolute; inset:0; width:100%; height:100%; }
+#entr .en-c { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-family:'Noto Sans JP',sans-serif; color:#fff; }
+#entr .en-c > div { opacity:0; will-change:transform,opacity; }
+#entr .en-top { font-size:2vw; letter-spacing:.35em; text-indent:.35em; color:#c9cfdf; font-weight:500; }
+#entr .en-name { font-size:8.4vw; font-weight:900; line-height:1.25; letter-spacing:.06em; white-space:nowrap; text-shadow:0 0 3vw var(--g); margin:.6vw 0 1vw; }
+#entr .en-belt { width:30vw; height:1.5vw; margin:0 auto 2.2vw; border-radius:.25vw; position:relative; background:var(--b); box-shadow:0 0 2vw var(--g); }
+#entr .en-belt::after { content:''; position:absolute; right:3vw; top:0; bottom:0; width:4.5vw; background:var(--tip); }
+#entr .en-num { font-size:2.5vw; font-weight:500; color:#dfe3ee; }
+#entr .en-num b { font-size:5.2vw; font-weight:900; color:#f0c96a; margin:0 .12em; font-variant-numeric:tabular-nums; }
+#entr .en-num i { font-style:normal; display:inline-block; width:3vw; }
+#entr .en-msg { font-size:3vw; font-weight:700; margin-top:1.4vw; min-height:1.4em; }
+#entr.big .en-msg { font-size:4.6vw; font-weight:900; color:#f0c96a; text-shadow:0 0 2vw rgba(240,201,106,.7); }
+#entr.group .en-name { font-size:4.6vw; white-space:normal; padding:0 6vw; line-height:1.6; }
+#entr.group .en-name span { display:inline-block; margin:0 1.6vw; }
+#entr.group .en-belt { display:none; }
+@media (max-width:1024px) { html:not(.force-pc) #entr { display:none !important; } }
+</style>
+<div id="entr"><canvas width="960" height="540"></canvas><div class="en-c"><div class="en-top"></div><div class="en-name"></div><div class="en-belt"></div><div class="en-num"></div><div class="en-msg"></div></div></div>
+<script>
+(function () {
+  const ENTRANCE_ON = false;
+  const q = new URLSearchParams(location.search);
+  const DEMO = q.get('demo') === 'entrance';
+  const enabled = ENTRANCE_ON || q.get('entrance') === '1' || DEMO;
+  const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
+  const root = document.getElementById('entr'), cv = root.querySelector('canvas'), g = cv.getContext('2d');
+  const el = k => root.querySelector('.en-' + k);
+  const W = 960, H = 540, CX = W / 2, CY = H * .47, DUR = 6.2;
+  // [光の色, 帯の色, 帯の先の色]
+  const COL = { white:['#dfe8ff','#f2f2f4','#15151a'], gray:['#b8c4d4','#9aa0a8','#15151a'], yellow:['#ffdc50','#f2c81e','#15151a'], orange:['#ff9c40','#f08020','#15151a'],
+    'orange-black':['#ff9c40','#f08020','#15151a'], green:['#4fe08a','#1f9d50','#15151a'], 'green-black':['#4fe08a','#1f9d50','#15151a'],
+    blue:['#4d8dff','#1f5fe0','#15151a'], purple:['#b06cff','#7a35c8','#15151a'], brown:['#e09a58','#7a4a22','#15151a'], black:['#ff5050','#101014','#c41e1e'] };
+  const sprites = {};
+  function sprite(c) {
+    if (sprites[c]) return sprites[c];
+    const o = document.createElement('canvas'); o.width = o.height = 64; const x = o.getContext('2d');
+    const r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, '#fff'); r.addColorStop(.16, c); r.addColorStop(.42, c + '50'); r.addColorStop(1, c + '00');
+    x.fillStyle = r; x.fillRect(0, 0, 64, 64); return sprites[c] = o;
+  }
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, out = v => 1 - Math.pow(1 - cl(v), 3);
+  const dot = (c, x, y, s, a) => { if (a <= 0 || s <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(sprite(c), x - s / 2, y - s / 2, s, s); };
+  const clean = n => esc(String(n || '').replace(/\s*F\+\s*$/, '').replace(/[ 　]+/g, ' ').trim());
+  const belt = m => COL[String(m.belt || '').trim()] || COL.white;
+
+  // ---- ひとこと：節目 > はじめて > 久しぶり > 本日2回目 > もうすぐ節目 ----
+  function message(m, before) {
+    const t = Number(m.total) || 0;
+    if (t === 1) return ['ようこそ、柔術ギルドへ！', true];
+    if (t === 10 || t === 30 || (t && t % 50 === 0)) return ['通算 ' + t.toLocaleString() + '回 達成！', true];
+    const last = before && Date.parse(before.lastCheckinAt);
+    if (last && Date.now() - last > 21 * 864e5) return ['おかえりなさい！', false];
+    if (Number(m.checkinCountToday) >= 2) return ['本日2回目！', false];
+    const left = 50 - t % 50;
+    if (left <= 5) return ['通算 ' + (t + left).toLocaleString() + '回まで、あと' + left + '回', false];
+    return ['今日もいい稽古を。', false];
+  }
+
+  let sc = null;   // いま再生中の場面
+  function build(item) {
+    const group = item.list.length > 1, m = item.list[0].m, c = group ? ['#f0c96a'] : belt(m);
+    const msg = group ? ['今日も、一緒に。', false] : message(m, item.list[0].before);
+    root.className = (group ? 'group ' : '') + (msg[1] ? 'big' : '');
+    root.style.setProperty('--g', c[0]); root.style.setProperty('--b', c[1] || ''); root.style.setProperty('--tip', c[2] || '');
+    el('top').textContent = '今日の仲間　' + item.no + (group ? '人' : '人目');
+    el('name').innerHTML = group ? item.list.map(i => `<span style="text-shadow:0 0 1.6vw ${belt(i.m)[0]}">${clean(i.m.name)}</span>`).join('') : clean(m.name);
+    el('name').style.fontSize = '';
+    el('num').innerHTML = group ? '' : '今月<b class="a"></b>回目<i></i>通算<b class="b"></b>回';
+    el('msg').textContent = msg[0];
+    // 今月の稽古の数だけ、小さな光が名前のまわりを回る
+    const comets = item.list.map((i, k) => ({ c: belt(i.m)[0], a: Math.PI * (.75 + k * 2 / item.list.length), d: k * .07 }));
+    const orbit = []; const n = group ? 24 : Math.min(40, Number(m.monthly) || 1);
+    for (let i = 0; i < n; i++) orbit.push({ a: i / n * 6.283, c: group ? comets[i % comets.length].c : i % 4 ? c[0] : '#f0c96a', w: (i * 37 % 10) / 10 });
+    const sparks = []; const ns = msg[1] ? 150 : 80;
+    for (let i = 0; i < ns; i++) { const r = Math.random(); sparks.push({ a: Math.random() * 6.283, v: 90 + r * 330, s: 5 + Math.random() * 13, l: 1 + Math.random() * 1.6, c: i % 3 ? comets[i % comets.length].c : '#f0c96a' }); }
+    return { group, m, msg, comets, orbit, sparks, big: msg[1] };
+  }
+  function show(k, t, at, dy, scale) {
+    const p = out((t - at) / .55), e = el(k), z = scale ? 1 + (scale - 1) * (1 - p) : 1;
+    e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * dy}vw) scale(${z})`;
+  }
+  const HIT = 1.05;
+  function draw(t) {
+    root.style.opacity = Math.min(cl(t / .35), cl((DUR - t) / .6));
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    // 1) 光が飛んでくる
+    sc.comets.forEach(k => {
+      for (let i = 0; i < 26; i++) {
+        const u = (t - .1 - k.d - i * .013) / (HIT - .1 - k.d); if (u <= 0 || u >= 1) continue;
+        const e = u * u * (3 - 2 * u), r = (1 - e) * 640, a = k.a + (1 - e) * 1.5;
+        dot(k.c, CX + Math.cos(a) * r, CY + Math.sin(a) * r * .62, (i ? 26 - i * .8 : 62), i ? .5 * (1 - i / 26) : 1);
+      }
+    });
+    const h = t - HIT;
+    if (h > 0) {
+      // 2) はじける
+      dot(sc.comets[0].c, CX, CY, 260 + 900 * out(h / .5), .9 * (1 - cl(h / .7)));
+      dot(sc.comets[0].c, CX, CY, 1150, .42 * cl(h / .5));
+      const rr = out(h / 1.1) * 560; g.globalAlpha = .7 * (1 - cl(h / 1.1)); g.strokeStyle = sc.comets[0].c; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(CX, CY, rr, rr * .6, 0, 0, 6.283); g.stroke();
+      sc.sparks.forEach(p => { const q = h / p.l; if (q >= 1) return; const r = p.v * out(q) * 1.25; dot(p.c, CX + Math.cos(p.a) * r, CY + Math.sin(p.a) * r * .68 + 34 * q * q, p.s * (1 - q * .5), 1 - q); });
+      // 3) 今月の回数ぶんの光が回る
+      const op = out((h - .2) / 1.2);
+      sc.orbit.forEach((o, i) => { const a = o.a + t * .28, rx = 415 * op + o.w * 14, ry = 212 * op + o.w * 10; dot(o.c, CX + Math.cos(a) * rx, H / 2 + Math.sin(a) * ry, 24 + 5 * Math.sin(t * 3 + i), op); });
+    }
+    show('top', t, HIT + .35, 1, 0); show('name', t, HIT, 0, 1.5); show('belt', t, HIT + .3, 0, 0); show('num', t, HIT + .6, 1.4, 0); show('msg', t, HIT + 1.1, 1.4, sc.big ? 1.6 : 0);
+    if (!sc.group) {
+      const p = out((h - .6) / .9), mo = Number(sc.m.monthly) || 0, to = Number(sc.m.total) || 0;
+      root.querySelector('.a').textContent = Math.round(mo * p); root.querySelector('.b').textContent = Math.round(to - Math.min(to, 30) * (1 - p)).toLocaleString();
+    }
+  }
+
+  // ---- 効果音（外部ファイルなし）。音を出せない環境では、何もしない ----
+  let ac = null;
+  function chime(ctx, at, big) {
+    const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [587.33, 880, 1174.66];
+    notes.forEach((f, i) => [1, 2.01].forEach((k, j) => {
+      const o = ctx.createOscillator(), v = ctx.createGain(), s = at + HIT + i * .09;
+      o.frequency.value = f * k; v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(j ? .04 : .15, s + .012); v.gain.exponentialRampToValueAtTime(.0008, s + (big ? 2.4 : 1.7));
+      o.connect(v); v.connect(ctx.destination); o.start(s); o.stop(s + 2.5);
+    }));
+    const o = ctx.createOscillator(), v = ctx.createGain(), s = at + HIT;   // 低い「ドン」
+    o.frequency.setValueAtTime(130, s); o.frequency.exponentialRampToValueAtTime(42, s + .35);
+    v.gain.setValueAtTime(.4, s); v.gain.exponentialRampToValueAtTime(.001, s + .6); o.connect(v); v.connect(ctx.destination); o.start(s); o.stop(s + .65);
+  }
+  function sound(big) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'running') chime(ac, ac.currentTime, big); else ac.resume().catch(() => {});
+    } catch (e) {}
+  }
+
+  // ---- 再生の順番待ち。3人以上たまったら、最大6人ずつまとめて登場 ----
+  const wait = []; let playing = false;
+  function next() {
+    if (!wait.length) { playing = false; return; }
+    playing = true;
+    // 節目の人は、混んでいても1人で登場する
+    const star = wait.findIndex(i => message(i.m, i.before)[1]);
+    const list = star >= 0 ? wait.splice(star, 1) : wait.length >= 3 ? wait.splice(0, 6) : wait.splice(0, 1);
+    try { sc = build({ list, no: list[list.length - 1].no }); } catch (e) { console.error('[entrance]', e); next(); return; }
+    root.style.display = 'block'; sound(sc.big);
+    let t0 = null;
+    const end = () => { root.style.display = 'none'; setTimeout(next, 250); };
+    const step = now => {
+      if (t0 === null) t0 = now;
+      const t = (now - t0) / 1000;
+      if (t >= DUR) return end();
+      try { draw(t); } catch (e) { console.error('[entrance]', e); return end(); }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function push(items, delay) { wait.push(...items); if (!playing && items.length) { playing = true; setTimeout(next, delay || 0); } }
+
+  // ---- 前回のデータと比べて「いまチェックインした人」を見つける ----
+  const key = m => String(m.id || '').trim() || m.name;
+  window.guildEntrance = function (before, after) {
+    if (!enabled || !isMonitor() || !before || !before.length) return;
+    const old = new Map(before.map(m => [key(m), m]));
+    let effect = false;
+    const hits = after.filter(m => {
+      const b = old.get(key(m)); if (!b || !m.checkedInToday) return false;
+      const d = Number(m.total) - Number(b.total);
+      const hit = d > 0 && d <= 2 && Number(m.monthly) > Number(b.monthly);   // 手直しで回数を大きく変えたときは出さない
+      if (hit && (b.belt !== m.belt || getTitle(b).name !== getTitle(m).name)) effect = true;
+      return hit;
+    });
+    const today = after.filter(m => m.checkedInToday).length;
+    push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1) })), effect ? 3000 : 300);   // 称号・昇格の演出が出るときは、そのあとに
+  };
+  window.guildEntranceTest = { build: i => { sc = build(i); root.style.display = 'block'; return sc.big; }, draw, chime, DUR };
+
+  if (DEMO) {
+    const ago = d => new Date(Date.now() - d * 864e5).toISOString();
+    const M = (name, belt, monthly, total, back) => ({ m: { name, belt, monthly, total, checkinCountToday: 1 }, before: { lastCheckinAt: ago(back || 2) } });
+    const loop = () => {
+      const a = [M('見本 太郎', 'blue', 8, 212), M('見本 花子', 'white', 12, 100), M('見本 健', 'purple', 1, 463, 40)];
+      const kids = [['そら', 'white'], ['はると', 'gray'], ['ゆい', 'yellow'], ['れん', 'white'], ['めい', 'orange']].map(x => M('見本 ' + x[0], x[1], 5, 40));
+      a.forEach((x, i) => { x.no = i + 1; setTimeout(() => push([x]), i * 7200); });
+      kids.forEach((x, i) => { x.no = 4 + i; }); setTimeout(() => push(kids), 3 * 7200);
+    };
+    setTimeout(loop, 2500); setInterval(loop, 36000);
+  }
+})();
+</script>
 </body>
 </html>
