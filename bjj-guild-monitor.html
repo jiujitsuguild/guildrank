@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.4</span>
+      <span class="version-tag">v4.5</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -840,7 +840,12 @@ function applyMobileTranslations() {
     el.innerHTML = t('monthlyLabel') + ' <span id="doneMonthly">' + monthlyVal + '</span> ' + t('times') + ' ／ ' + t('totalLabel') + ' <span id="doneTotal">' + totalVal + '</span> ' + t('times');
   });
 }
-const FETCH_INTERVAL_MS = 10 * 1000;  // 10秒ごとに取得（画面の再描画は変化があった時だけ）
+// データの取得間隔（画面の再描画は変化があった時だけ）。受付のモニターは、チェックインにすぐ反応できるよう4秒ごと。
+// スマホ画面は10秒、だれもいない深夜〜早朝（0〜6時）は15秒にして、サーバーの負担を抑える
+const fetchIntervalMs = () => {
+  if (!(window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc'))) return 10 * 1000;
+  return new Date().getHours() < 6 ? 15 * 1000 : 4 * 1000;
+};
 const SLIDE_INTERVAL_MS      = 10 * 1000;   // ランキング（アダルト／Aクラス／Bクラス）の1枚あたりの表示時間
 const NEWS_SLIDE_INTERVAL_MS = 11 * 1000;    // GUILD NEWS の表示時間
 const TOUR_MAX               = 7;           // 大会は1ページに最大7つ（開催日が近い順）。8つ目以降は、先の大会が終わって空きができたら順に出る
@@ -1346,11 +1351,12 @@ async function fetchData(isRefresh = false) {
       renderMobile();
       initCheckin(dataLoadedOnce);
     } else if (hasChanged) {
+      // チェックインした人の入場演出は、再描画を待たずにすぐ始める
+      if (typeof window.guildEntrance === 'function') window.guildEntrance(allMembers, newMembers);
       // 変化があった時だけ、フェード演出つきで再描画
       document.getElementById('pcScreen').classList.add('fading');
       await sleep(550); showOverlay('refreshOv');
 
-      const beforeMembers = allMembers;
       allMembers = newMembers;
       lastDataSnapshot = newSnapshot;
       if (NFC_MEMBER_ID) {
@@ -1362,7 +1368,6 @@ async function fetchData(isRefresh = false) {
       setLastUpdate();
       renderPC();
       renderMobile();
-      if (typeof window.guildEntrance === 'function') window.guildEntrance(beforeMembers, newMembers);   // チェックインした人の入場演出
       // ★初回が通信失敗だった場合、ここで初めてチェックインを開始する
       if (firstSuccess) initCheckin(true);
     } else {
@@ -1377,7 +1382,7 @@ async function fetchData(isRefresh = false) {
     if (pcs) pcs.classList.remove('fading');
     fetchInFlight = false;
     // ★通信失敗時は3秒後に再試行。取得ループは常に1本だけ
-    const nextInterval = fetchFailed ? 3 * 1000 : FETCH_INTERVAL_MS;
+    const nextInterval = fetchFailed ? 3 * 1000 : fetchIntervalMs();
     clearTimeout(pollTimer);
     pollTimer = setTimeout(() => fetchData(true), nextInterval);
   }
@@ -1750,10 +1755,10 @@ setInterval(updateClock,1000); updateClock();
 
 function tickFetch() {
   fetchElapsed+=1000;
-  const remain=Math.max(0,FETCH_INTERVAL_MS-fetchElapsed);
+  const remain=Math.max(0,fetchIntervalMs()-fetchElapsed);
   const rm=Math.floor(remain/60000); const rs=Math.floor((remain%60000)/1000);
   const ne=document.getElementById('pcNextFetch'); if(ne) ne.textContent=`Next: ${rm}:${String(rs).padStart(2,'0')}`;
-  const fb=document.getElementById('fetchBar');    if(fb) fb.style.transform='scaleX('+Math.min(fetchElapsed/FETCH_INTERVAL_MS,1)+')';
+  const fb=document.getElementById('fetchBar');    if(fb) fb.style.transform='scaleX('+Math.min(fetchElapsed/fetchIntervalMs(),1)+')';
 }
 setInterval(tickFetch,1000);
 
@@ -2409,7 +2414,7 @@ fetchData();
     const p = out((t - at) / .55), e = el(k), z = scale ? 1 + (scale - 1) * (1 - p) : 1;
     e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * dy}vw) scale(${z})`;
   }
-  const HIT = 1.05;
+  const HIT = .75;
   function draw(t) {
     root.style.opacity = Math.min(cl(t / .35), cl((DUR - t) / .6));
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
@@ -2497,7 +2502,7 @@ fetchData();
       return hit;
     });
     const today = after.filter(m => m.checkedInToday).length;
-    push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1), today })), effect ? 3000 : 300);   // 称号・昇格の演出が出るときは、そのあとに
+    push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1), today })), effect ? 3500 : 0);   // 称号・昇格の演出が出るときは、そのあとに
   };
   window.guildEntranceTest = { build: i => { sc = build(i); root.style.display = 'block'; return sc.big; }, draw, chime, DUR };
 
