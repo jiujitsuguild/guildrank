@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.3</span>
+      <span class="version-tag">v4.4</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2348,10 +2348,10 @@ fetchData();
 <div id="entr"><canvas width="960" height="540"></canvas><div class="en-c"><div class="en-top"></div><div class="en-name"></div><div class="en-belt"></div><div class="en-num"></div><div class="en-msg"></div></div></div>
 <script>
 (function () {
-  const ENTRANCE_ON = false;
+  const ENTRANCE_ON = true;
   const q = new URLSearchParams(location.search);
   const DEMO = q.get('demo') === 'entrance';
-  const enabled = ENTRANCE_ON || q.get('entrance') === '1' || DEMO;
+  const enabled = q.get('entrance') !== '0' && (ENTRANCE_ON || q.get('entrance') === '1' || DEMO);   // ?entrance=0 で一時的に止められる
   const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
   const root = document.getElementById('entr'), cv = root.querySelector('canvas'), g = cv.getContext('2d');
   const el = k => root.querySelector('.en-' + k);
