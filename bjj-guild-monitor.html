@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.0</span>
+      <span class="version-tag">v5.1</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2354,17 +2354,29 @@ fetchData();
 /* まとめて */
 #lx.grp .nm{top:25%;font-size:calc(var(--u)*3.7);line-height:1.95;white-space:normal;padding:0 calc(var(--u)*8);letter-spacing:.1em}
 #lx.grp .nm span{display:inline-block;margin:0 calc(var(--u)*1.9)}#lx.grp .nu{display:none}#lx.grp .ms{top:82%}
+/* 100回ごとの特別版 */
+#lx .ry,#lx .fx,#lx .lr,#lx .ct,#lx .cs{display:none}
+#lx.grand .ry{display:block;position:absolute;left:50%;top:32%;width:170vw;height:170vw;margin:-85vw 0 0 -85vw;opacity:0;will-change:transform;background:repeating-conic-gradient(from 0deg,rgba(255,214,130,0) 0deg,rgba(255,214,130,.20) 5deg,rgba(255,214,130,0) 11deg,rgba(255,214,130,.09) 15deg,rgba(255,214,130,0) 22.5deg);-webkit-mask-image:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 18%,transparent 42%);mask-image:radial-gradient(circle,#000 4%,rgba(0,0,0,.5) 18%,transparent 42%)}
+#lx.grand .fx,#lx.grand .ct,#lx.grand .cs{display:block}
+#lx.grand .lr{display:block;position:absolute;top:5.5%;width:calc(var(--u)*25);height:calc(var(--u)*25);opacity:0;overflow:visible;transform-origin:50% 60%}
+#lx .ct{top:31%;font:500 calc(var(--u)*13)/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:#f6e6bd}
+#lx .cs{top:62%;font-size:calc(var(--u)*2.8);letter-spacing:.34em;text-indent:.34em;color:#d9c79a}
+#lx.grand .bigno{display:block;top:8.5%;font-size:calc(var(--u)*23.5)}
+#lx.grand .bl{top:4.2%;font-size:calc(var(--u)*1.6)}
+#lx.grand .nm{top:52.5%;font-size:calc(var(--u)*6.2);line-height:1.3}
+#lx.grand .nu{display:none}
+#lx.grand .ms{top:86%;font-size:calc(var(--u)*3.5);line-height:1.3;font-weight:700;color:#f3d995}
 /* 演出中は、隠れている後ろの画面の描画を止めて軽くする */
 html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visibility:hidden}
 @media (max-width:1024px){html:not(.force-pc) #lx{display:none !important}}
 </style>
-<div id="lx"><div class="bg"></div><div class="st"><div class="bl"></div><div class="bigno"></div><div class="nm"></div><div class="nu"></div><div class="ms"></div></div><canvas></canvas></div>
+<div id="lx"><div class="bg"></div><div class="ry"></div><canvas class="fx" width="960" height="540"></canvas><div class="st"><svg class="lr" viewBox="-30 -30 260 260" aria-hidden="true"><defs><linearGradient id="lxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6a2c"/><stop offset=".3" stop-color="#f7e3ac"/><stop offset=".55" stop-color="#b98a3d"/><stop offset=".8" stop-color="#fff1c8"/><stop offset="1" stop-color="#a57a32"/></linearGradient></defs><g fill="url(#lxg)"><g transform="rotate(-168.0 100 100) translate(100 14) rotate(-62)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-163.0 100 100) translate(100 14) rotate(24)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-152.5 100 100) translate(100 14) rotate(-60)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-147.5 100 100) translate(100 14) rotate(26)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-137.0 100 100) translate(100 14) rotate(-58)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-132.0 100 100) translate(100 14) rotate(28)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-121.5 100 100) translate(100 14) rotate(-56)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-116.5 100 100) translate(100 14) rotate(30)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-106.0 100 100) translate(100 14) rotate(-54)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-101.0 100 100) translate(100 14) rotate(32)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-90.5 100 100) translate(100 14) rotate(-52)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-85.5 100 100) translate(100 14) rotate(34)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-75.0 100 100) translate(100 14) rotate(-50)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-70.0 100 100) translate(100 14) rotate(36)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-59.5 100 100) translate(100 14) rotate(-48)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-54.5 100 100) translate(100 14) rotate(38)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-44.0 100 100) translate(100 14) rotate(-46)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-39.0 100 100) translate(100 14) rotate(40)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g></g><path d="M94 187A88 88 0 0 1 58 24" fill="none" stroke="url(#lxg)" stroke-width="1.6"/></svg><svg class="lr rt" viewBox="-30 -30 260 260" aria-hidden="true"><g fill="url(#lxg)"><g transform="rotate(-168.0 100 100) translate(100 14) rotate(-62)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-163.0 100 100) translate(100 14) rotate(24)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-152.5 100 100) translate(100 14) rotate(-60)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-147.5 100 100) translate(100 14) rotate(26)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-137.0 100 100) translate(100 14) rotate(-58)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-132.0 100 100) translate(100 14) rotate(28)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-121.5 100 100) translate(100 14) rotate(-56)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-116.5 100 100) translate(100 14) rotate(30)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-106.0 100 100) translate(100 14) rotate(-54)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-101.0 100 100) translate(100 14) rotate(32)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-90.5 100 100) translate(100 14) rotate(-52)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-85.5 100 100) translate(100 14) rotate(34)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-75.0 100 100) translate(100 14) rotate(-50)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-70.0 100 100) translate(100 14) rotate(36)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-59.5 100 100) translate(100 14) rotate(-48)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-54.5 100 100) translate(100 14) rotate(38)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-44.0 100 100) translate(100 14) rotate(-46)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g><g transform="rotate(-39.0 100 100) translate(100 14) rotate(40)"><path d="M0 0C9 -7 13 -19 6 -33C-5 -25 -8 -11 0 0Z"/></g></g><path d="M94 187A88 88 0 0 1 58 24" fill="none" stroke="url(#lxg)" stroke-width="1.6"/></svg><div class="ct"></div><div class="cs">積み重ねた、稽古の数。</div><div class="bl"></div><div class="bigno"></div><div class="nm"></div><div class="nu"></div><div class="ms"></div></div><canvas class="rb"></canvas></div>
 <script>
 (function () {
   const ENTRANCE_ON = true;
   const q = new URLSearchParams(location.search);
-  const DEMO = q.get('demo') === 'entrance';
-  const enabled = q.get('entrance') !== '0' && (ENTRANCE_ON || q.get('entrance') === '1' || DEMO);   // ?entrance=0 で一時的に止められる
+  const DEMO = q.get('demo') === 'entrance', DEMO100 = q.get('demo') === 'entrance100';
+  const enabled = q.get('entrance') !== '0' && (ENTRANCE_ON || q.get('entrance') === '1' || DEMO || DEMO100);   // ?entrance=0 で一時的に止められる
   const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
   // ---- ひとこと：節目 > はじめて > 久しぶり > 本日2回目 > もうすぐ節目 ----
   function message(m, before) {
@@ -2379,7 +2391,7 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
     return ['今日も、いい稽古を。', false];
   }
 
-const root=document.getElementById('lx'),cv=root.querySelector('canvas'),$=k=>root.querySelector('.'+k);
+const root=document.getElementById('lx'),cv=root.querySelector('.rb'),fx=root.querySelector('.fx').getContext('2d'),$=k=>root.querySelector('.'+k);
 // 画質（横の点数）。カクつくテレビでは自動で1段ずつ下げて、次回もその画質から始める
 const RESW=[960,720,512];let lv=0;try{lv=Math.min(2,Number(localStorage.getItem('guildEntrLv'))||0)}catch(e){}
 const setRes=()=>{cv.width=Number(q.get('res'))||RESW[lv];cv.height=Math.round(cv.width*.5625)};setRes();
@@ -2438,7 +2450,9 @@ function build(item){
  $('bigno').textContent=mile?total:'';
  $('nu').innerHTML=grp?'':`<span>今日の仲間<b>${item.no}<i>人目</i></b></span><span>今月の稽古<b>${Number(m.monthly)||0}<i>回</i></b></span><span>通算の稽古<b>${total}<i>回</i></b></span>`;
  $('ms').textContent=ms[0];
- S={grp,mile,cs,big:mile,y1:grp?742:mile?736:572,h1:grp?15:46,red:!grp&&!mile&&beltOf(m)===B.black};
+ const grand=mile&&Number(m.total)%100===0;   // 100回ごとは特別版
+ if(grand){root.className='grand';$('bl').textContent='MILESTONE'}
+ S={grp,mile,grand,total:Number(m.total)||0,dur:grand?11.6:DUR,g0:grand?2.95:0,cs,big:mile,y1:grp?742:grand?842:mile?736:572,h1:grp?15:grand?42:46,red:!grp&&!mile&&beltOf(m)===B.black};
 }
 // 長い名前・人数が多いときは、収まるまで文字を小さくする（表示してから測る）
 function fit(){
@@ -2447,20 +2461,54 @@ function fit(){
  let z=parseFloat(getComputedStyle(n).fontSize);for(let k=0;k<24&&!ok();k++){z*=.95;n.style.fontSize=z+'px'}
 }
 const show=(k,t,at,d,dy)=>{const p=out((t-at)/d),e=$(k);e.style.opacity=p;e.style.transform=`translate3d(0,${(1-p)*dy}%,0)`};
-function draw(t){
- const ex=sm((t-DUR+.75)/.7);
- root.style.opacity=cl(t/.22)*(1-sm((t-DUR+.4)/.4));
+// ---- 100回ごとの特別版：稽古の数だけ金の糸が集まり、金の絹が幕のように開く。金箔が舞う ----
+const GO=['#8d6a2c','#c1954a','#f3dfa8','#fff3cf','#d8ae5c'];
+const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
+const FL=[];for(let i=0;i<120;i++)FL.push({x:rnd(i)*1000-20,d:i<62?rnd(i+300)*.5:.9+rnd(i+300)*6,b:i<62,v:52+rnd(i+600)*60,a:rnd(i+900)*6.28,w:1.6+rnd(i+1200)*3.6,s:3.2+rnd(i+1500)*6.2,c:GO[i%5],k:rnd(i+1800)});
+function threads(t){
+ // 糸は1本ずつ左右から伸びて、最後に中央の1本へ集まる
+ const n=100,go=sm((t-2.05)/.8);fx.globalCompositeOperation='lighter';
+ for(let i=0;i<n;i++){const st=.15+Math.pow(i/n,.8)*1.75,p=out((t-st)/.75);if(p<=0)continue;
+  const y0=270+(rnd(i+40)-.5)*620,am=18+rnd(i+70)*46,ph=rnd(i+90)*6.28,L=i%2,y=x=>mix(y0+Math.sin(x*.006+ph+t*.5)*am,314+Math.sin(x*.004+t+i)*3,go);
+  fx.globalAlpha=(.20+.5*rnd(i+110))*(1-go*.86);fx.strokeStyle=GO[1+i%4];fx.lineWidth=.8+rnd(i+130)*.9;fx.beginPath();
+  for(let k=0;k<=16;k++){const x=L?960-k/16*980*p:k/16*980*p-10;k?fx.lineTo(x,y(x)):fx.moveTo(x,y(x))}fx.stroke();}
+ const fl=sm((t-2.25)/.6);if(fl>0){   // 中央に残る、金の細い光
+  for(const [h,a] of [[46,.20],[15,.38],[3.2,.85]]){const g=fx.createLinearGradient(0,314-h,0,314+h);g.addColorStop(0,'rgba(226,170,80,0)');g.addColorStop(.5,`rgba(${h<5?'255,236,190':'226,170,80'},${a*fl})`);g.addColorStop(1,'rgba(226,170,80,0)');fx.fillStyle=g;fx.globalAlpha=1;fx.fillRect(0,314-h,960,h*2)}}
+ fx.globalCompositeOperation='source-over';fx.globalAlpha=1;
+}
+function flakes(h){   // h：幕が開いてからの秒数
+ FL.forEach(p=>{const q=h-p.d;if(q<0)return;let x,y;
+  if(p.b){const an=-Math.PI*(.08+.84*p.k),v=420+p.v*4,e=1-Math.exp(-q*2.1);x=480+Math.cos(an)*v*e*.8+Math.sin(q*p.w*.6+p.a)*16;y=250+Math.sin(an)*v*e*.55+p.v*.62*q*Math.min(1,q)}
+  else{x=p.x+Math.sin(q*p.w*.45+p.a)*30;y=-14+p.v*q}
+  if(y>560)return;const fl=Math.cos(q*p.w+p.a),rt=q*p.w*.5+p.a;
+  fx.save();fx.translate(x,y);fx.rotate(rt);fx.scale(1,Math.max(.12,Math.abs(fl)));fx.globalAlpha=.55+.45*Math.abs(fl);fx.fillStyle=fl>.82?'#fffbe9':p.c;fx.beginPath();fx.moveTo(-p.s,-p.s*.5);fx.lineTo(p.s*.7,-p.s*.75);fx.lineTo(p.s,p.s*.35);fx.lineTo(-p.s*.35,p.s*.8);fx.closePath();fx.fill();fx.restore()});
+ fx.globalAlpha=1;
+}
+function grandBefore(T,t){
+ fx.clearRect(0,0,960,540);
+ if(T<S.g0+.75)threads(T);if(t>.62)flakes(t-.62);
+ const c=$('ct'),p=cl((T-.25)/2.05),v=Math.max(1,Math.round(S.total*(1-Math.pow(1-p,2.2))));c.textContent=v.toLocaleString();
+ const a=sm((T-.15)/.35)*(1-sm((T-S.g0-.1)/.35));c.style.opacity=a;c.style.transform=`scale(${1+.10*p+.25*sm((T-2.35)/.7)})`;
+ const cs=$('cs');cs.style.opacity=sm((T-.5)/.7)*(1-sm((T-2.45)/.4));
+ const ry=root.querySelector('.ry');ry.style.opacity=sm((t-.7)/1.2);ry.style.transform=`rotate(${T*5}deg)`;
+ const w=$('bigno').firstChild?S.total.toLocaleString().length:3,off=17.5+w*4.1;
+ root.querySelectorAll('.lr').forEach((e,i)=>{const p=out((t-1.0)/1.5),d=i?1:-1;e.style.opacity=p;e.style.left='50%';e.style.transform=`translate3d(calc(var(--u)*${(-12.5+d*(off-7.5)).toFixed(2)}),0,0) ${i?'scaleX(-1) ':''}rotate(${(1-p)*-38}deg) scale(${.8+.2*p})`});
+}
+function draw(T){
+ const DUR=S.dur-S.g0,t=T-S.g0,ex=sm((t-DUR+.75)/.7);
+ root.style.opacity=cl(T/.22)*(1-sm((t-DUR+.4)/.4));
+ if(S.grand)grandBefore(T,t);
  // 帯：広い絹が横切って画面を覆い、細くなりながら下りて、名前が現れる
- const go=sm((t-.52)/.95),n=S.cs.length;
- const lead=mix(-160,2100+n*70,1-Math.pow(1-cl((t-.05)/.55),2.2)),cy=mix(S.mile?500:400,S.y1,go),hh=mix(S.grp?300/n:S.mile?330:215,S.h1,go);
+ const go=sm((t-(S.grand?.66:.52))/(S.grand?1.5:.95)),n=S.cs.length;
+ const lead=mix(-160,2100+n*70,1-Math.pow(1-cl((t-.05)/.55),2.2)),cy=mix(S.grand?540:S.mile?500:400,S.y1,go),hh=mix(S.grp?300/n:S.grand?640:S.mile?330:215,S.h1,go);
  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,t+2.2);gl.uniform1f(U.cy,cy);gl.uniform1f(U.hh,hh);gl.uniform1f(U.lead,lead);gl.uniform1f(U.tail,mix(-300,2300+n*70,ex));gl.uniform1f(U.n,n);
-  gl.uniform1f(U.tab,S.grp||S.mile?0:sm((t-.9)/.5));gl.uniform1f(U.amp,mix(.45,1,go));const f=new Float32Array(18);S.cs.forEach((c,i)=>f.set(c,i*3));gl.uniform3fv(U.c,f);S.red?gl.uniform3f(U.tc,.55,.03,.04):gl.uniform3f(U.tc,.035,.035,.04);
+  gl.uniform1f(U.tab,S.grp||S.mile?0:sm((t-.9)/.5));gl.uniform1f(U.amp,mix(.45,S.grand?.7:1,go));const f=new Float32Array(18);S.cs.forEach((c,i)=>f.set(c,i*3));gl.uniform3fv(U.c,f);S.red?gl.uniform3f(U.tc,.55,.03,.04):gl.uniform3f(U.tc,.035,.035,.04);
   gl.drawArrays(gl.TRIANGLES,0,3);}
  // 名前は帯の下で用意しておく（帯が下りると見える）
- const nm=$('nm'),z=1.05-.05*out((t-.5)/2.6);nm.style.opacity=t>.5?1:0;nm.style.transform=`scale(${z})`;nm.style.backgroundPosition=mix(100,0,sm((t-1.25)/1.9))+'% 0';
- const bn=$('bigno');bn.style.opacity=t>.5?1:0;bn.style.transform=`scale(${z})`;bn.style.backgroundPosition=mix(0,100,sm((t-.7)/3.2))+'% 50%';
- show('bl',t,1.05,.9,60);show('nu',t,1.35,1,14);show('ms',t,1.85,1.1,40);
+ const nm=$('nm'),z=1.05-.05*out((t-.5)/2.6);nm.style.opacity=t>.5?1:0;nm.style.transform=`scale(${z})`;nm.style.backgroundPosition=mix(100,0,sm(((S.grand?t%3.4:t)-1.25)/1.9))+'% 0';
+ const bn=$('bigno');bn.style.opacity=t>.5?1:0;bn.style.transform=`scale(${S.grand?1.22-.22*out((t-.6)/1.9):z})`;bn.style.backgroundPosition=(S.grand?50-50*Math.cos(Math.max(0,t-.7)*1.15):mix(0,100,sm((t-.7)/3.2)))+'% 50%';
+ const dl=S.grand?.75:0;show('bl',t,1.05+dl,.9,60);show('nu',t,1.35,1,14);show('ms',t,1.85+dl,1.1,40);
 }
 // 音：低く柔らかい和音（やや遅れて高い音が重なる）
 function chime(ctx,at,mile){
@@ -2470,10 +2518,21 @@ function chime(ctx,at,mile){
  const n=ctx.sampleRate*.9|0,bf=ctx.createBuffer(1,n,ctx.sampleRate),da=bf.getChannelData(0);let y=0;for(let i=0;i<n;i++){y+=.25*((Math.random()*2-1)-y);da[i]=y*Math.pow(Math.sin(Math.PI*i/n),2)}
  const b=ctx.createBufferSource(),h=ctx.createBiquadFilter(),v=ctx.createGain();b.buffer=bf;h.type='bandpass';h.frequency.setValueAtTime(900,at);h.frequency.linearRampToValueAtTime(3200,at+.8);h.Q.value=.6;v.gain.value=.16;b.connect(h);h.connect(v);v.connect(ctx.destination);b.start(at+.02);
 }
+// 特別版の音：糸が集まる上昇 → 幕が開く大きな和音 → 鐘のきらめき
+function chimeGrand(ctx,at){
+ const no=(f,s,g,a,d,ty)=>{const o=ctx.createOscillator(),v=ctx.createGain();o.type=ty||'sine';o.frequency.value=f;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+a);v.gain.exponentialRampToValueAtTime(.0004,s+a+d);o.connect(v);v.connect(ctx.destination);o.start(s);o.stop(s+a+d+.1)};
+ const SC=[293.7,370,440,554.4,659.3,740,880,1108.7,1318.5,1480,1760,2217.5];
+ for(let i=0;i<24;i++)no(SC[Math.floor(i/2)],at+.25+2.3*Math.pow(i/24,.75),.018+.0012*i,.01,.7);
+ [73.4,110,146.8].forEach(f=>no(f,at+.2,.07,2.6,.7));
+ const h=at+S.g0+.42;
+ const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.setValueAtTime(105,h);o.frequency.exponentialRampToValueAtTime(38,h+.5);v.gain.setValueAtTime(.38,h);v.gain.exponentialRampToValueAtTime(.001,h+1.1);o.connect(v);v.connect(ctx.destination);o.start(h);o.stop(h+1.2);
+ [[73.4,.17],[110,.10],[146.8,.12],[220,.09],[293.7,.075],[370,.075],[440,.055],[554.4,.045],[740,.035]].forEach(([f,g])=>{no(f,h,g,.04,6.2);no(f*2.003,h,g*.2,.04,4)});
+ [1480,1760,2217.5,1108.7,2960,1760,2217.5,1480].forEach((f,i)=>no(f,h+.7+i*.34,.022,.005,1.9));
+}
   function sound(big) {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'running') chime(ac, ac.currentTime, big); else ac.resume().catch(() => {});
+      if (ac.state === 'running') S.grand ? chimeGrand(ac, ac.currentTime) : chime(ac, ac.currentTime, big); else ac.resume().catch(() => {});
     } catch (e) {}
   }
 
@@ -2496,9 +2555,9 @@ function chime(ctx,at,mile){
     const step = now => {
       if (t0 === null) t0 = now;
       const t = (now - t0) / 1000;
-      if (t >= DUR) return end();
-      if (t > .6 && t < 3 && prev) { sum += now - prev; cnt++; } prev = now;
-      document.documentElement.classList.toggle('en-play', t > .4 && t < DUR - .6);
+      if (t >= S.dur) return end();
+      if (!S.grand && t > .6 && t < 3 && prev) { sum += now - prev; cnt++; } prev = now;
+      document.documentElement.classList.toggle('en-play', t > .4 && t < S.dur - .6);
       try { draw(t); } catch (e) { console.error('[entrance]', e); return end(); }
       requestAnimationFrame(step);
     };
@@ -2522,11 +2581,16 @@ function chime(ctx,at,mile){
     const today = after.filter(m => m.checkedInToday).length;
     push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1), today })), effect ? 3500 : 0);   // 称号・昇格の演出が出るときは、そのあとに
   };
-  window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, DUR };
+  window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, chimeGrand, DUR };
   // 名前に使う字の書体を先に読み込んでおく（最初の登場で字体が切り替わるのを防ぐ）
-  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELT'); } catch (e) {} };
+  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONE'); } catch (e) {} };
   if (enabled && isMonitor()) { setTimeout(warm, 1500); setTimeout(warm, 8000); setInterval(warm, 3600 * 1000); }
 
+  // 100回の特別版だけを流す。&name=名前&belt=blue&total=200 で、好きな人の名前でも流せる（回数は増えない）
+  if (DEMO100) {
+    const one = () => push([{ m: { name: q.get('name') || '見本 花子', belt: q.get('belt') || 'white', monthly: 12, total: Math.max(100, Math.round((Number(q.get('total')) || 100) / 100) * 100), checkinCountToday: 1 }, before: null, no: 1 }]);
+    setTimeout(one, 2500); setInterval(one, 16000);
+  }
   if (DEMO) {
     const ago = d => new Date(Date.now() - d * 864e5).toISOString();
     const M = (name, belt, monthly, total, back) => ({ m: { name, belt, monthly, total, checkinCountToday: 1 }, before: { lastCheckinAt: ago(back || 2) } });
