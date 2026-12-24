@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.1</span>
+      <span class="version-tag">v5.2</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2378,6 +2378,27 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
   const DEMO = q.get('demo') === 'entrance', DEMO100 = q.get('demo') === 'entrance100';
   const enabled = q.get('entrance') !== '0' && (ENTRANCE_ON || q.get('entrance') === '1' || DEMO || DEMO100);   // ?entrance=0 で一時的に止められる
   const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
+  // ---- 入場のフレーズ（足す・消す・直すのは自由。18文字くらいまで）。全部出しきるまで同じものは出ない ----
+  const PHRASES = {
+    adult: ['静かに、強くなる。', 'さあ、技で語ろう。', '組めば、わかる。', '帯は、歩いた道の色。', '強さは、続けた人のもの。',
+      'マットの上に、近道はない。', '昨日の自分を、超えていく。', '負けは、次の技への入口。', '力より、技。技より、継続。', '白帯の心を、忘れずに。',
+      '呼吸を整え、いざマットへ。', '攻めるも技、守るも技。', 'ここに来た。それが、もう一勝。', '汗の数だけ、技になる。', '磨いた技は、裏切らない。',
+      '仲間がいるから、強くなれる。', '挑む者に、道はひらく。', '倒れても、また組めばいい。', '今日の一本が、明日の武器になる。', '誰かより、昨日より強く。'],
+    kids: ['きょうも、つよくなろう。', 'まけても、だいじょうぶ。', 'できないが、できるにかわる。', 'きのうより、ひとつ上へ。',
+      'ともだちと、つよくなる。', 'ゆうきを出して、いってみよう。', 'あきらめない人が、つよい。', '大きな声で、あいさつしよう。'],
+    group: ['今日も、一緒に。', '仲間が、そろった。', 'ひとりでは、強くなれない。', 'さあ、始めよう。', '技を、持ち寄ろう。'],
+    grand: ['積み重ねた、稽古の数。', '一回ずつ、ここまで来た。', '続けた人だけが、見る景色。', 'この数字は、嘘をつかない。'],
+  };
+  const bags = {};
+  function phrase(kind) {
+    if (!bags[kind] || !bags[kind].length) {
+      const a = PHRASES[kind].slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      bags[kind] = a;
+    }
+    return bags[kind].pop();
+  }
+
   // ---- ひとこと：節目 > はじめて > 久しぶり > 本日2回目 > もうすぐ節目 ----
   function message(m, before) {
     const t = Number(m.total) || 0;
@@ -2388,7 +2409,7 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
     if (Number(m.checkinCountToday) >= 2) return ['本日、二度目の稽古。', false];
     const left = 50 - t % 50;
     if (left <= 5) return ['通算 ' + (t + left).toLocaleString() + '回まで、あと' + left + '回', false];
-    return ['今日も、いい稽古を。', false];
+    return [null, false];   // 特別なことがない日は、下のフレーズから
   }
 
 const root=document.getElementById('lx'),cv=root.querySelector('.rb'),fx=root.querySelector('.fx').getContext('2d'),$=k=>root.querySelector('.'+k);
@@ -2440,7 +2461,7 @@ const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*v*(v*(6*v-15)+10)},out=v=>1-
 const DUR=6.4,clean=n=>esc(String(n||"").replace(/\s*F\+\s*$/,"").replace(/[ 　]+/g," ").trim()),beltOf=m=>B[String(m.belt||"").trim().split("-")[0]]||B.white;
 let S;
 function build(item){
- const grp=item.list.length>1,m=item.list[0].m,ms=grp?['今日も、一緒に。',false]:message(m,item.list[0].before),mile=ms[1];
+ const grp=item.list.length>1,m=item.list[0].m,ms=grp?[null,false]:message(m,item.list[0].before),mile=ms[1];
  root.className=grp?'grp':mile?'mile':'';
  const cs=grp?item.list.map(x=>beltOf(x.m)[0]):[mile?B.gold[0]:beltOf(m)[0]];
  const c0=grp?[.5,.4,.25]:cs[0],mx=Math.max(...c0);root.style.setProperty('--tint',`rgba(${c0.map(v=>Math.round(v/mx*150)).join(',')},.22)`);
@@ -2449,9 +2470,9 @@ function build(item){
  const total=(Number(m.total)||0).toLocaleString();
  $('bigno').textContent=mile?total:'';
  $('nu').innerHTML=grp?'':`<span>今日の仲間<b>${item.no}<i>人目</i></b></span><span>今月の稽古<b>${Number(m.monthly)||0}<i>回</i></b></span><span>通算の稽古<b>${total}<i>回</i></b></span>`;
- $('ms').textContent=ms[0];
+ $('ms').textContent=ms[0]||phrase(grp?'group':/^kids/.test(String(m.category||''))?'kids':'adult');
  const grand=mile&&Number(m.total)%100===0;   // 100回ごとは特別版
- if(grand){root.className='grand';$('bl').textContent='MILESTONE'}
+ if(grand){root.className='grand';$('bl').textContent='MILESTONE';$('cs').textContent=phrase('grand')}
  S={grp,mile,grand,total:Number(m.total)||0,dur:grand?11.6:DUR,g0:grand?2.95:0,cs,big:mile,y1:grp?742:grand?842:mile?736:572,h1:grp?15:grand?42:46,red:!grp&&!mile&&beltOf(m)===B.black};
 }
 // 長い名前・人数が多いときは、収まるまで文字を小さくする（表示してから測る）
@@ -2583,7 +2604,7 @@ function chimeGrand(ctx,at){
   };
   window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, chimeGrand, DUR };
   // 名前に使う字の書体を先に読み込んでおく（最初の登場で字体が切り替わるのを防ぐ）
-  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONE'); } catch (e) {} };
+  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数' + Object.values(PHRASES).flat().join('')); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONE'); } catch (e) {} };
   if (enabled && isMonitor()) { setTimeout(warm, 1500); setTimeout(warm, 8000); setInterval(warm, 3600 * 1000); }
 
   // 100回の特別版だけを流す。&name=名前&belt=blue&total=200 で、好きな人の名前でも流せる（回数は増えない）
