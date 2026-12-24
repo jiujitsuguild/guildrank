@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v4.5</span>
+      <span class="version-tag">v5.0</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2327,30 +2327,38 @@ fetchData();
 
 
 <!-- =====================================================================
-     入場演出：チェックインした人が、帯の色の光になってモニターに登場する
+     入場演出：チェックインした人の帯の色のサテンが画面をすべり、名前が現れる（デザインの元は entrance-lux.html）
      ・ENTRANCE_ON を true にすると本番で有効。false の間は ?entrance=1 を付けた画面だけ有効
      ・?demo=entrance でデモを再生（データは変更しない）
      ===================================================================== -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho+B1:wght@500;700&display=swap" rel="stylesheet">
 <style>
-#entr { position:fixed; inset:0; z-index:195; display:none; background:radial-gradient(ellipse at 50% 45%,rgba(10,16,34,.93),rgba(2,3,8,.985)); overflow:hidden; pointer-events:none; }
-#entr canvas { position:absolute; inset:0; width:100%; height:100%; }
-#entr .en-c { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; font-family:'Noto Sans JP',sans-serif; color:#fff; }
-#entr .en-c > div { opacity:0; will-change:transform,opacity; }
-#entr .en-top { font-size:2vw; letter-spacing:.35em; text-indent:.35em; color:#c9cfdf; font-weight:500; }
-#entr .en-name { font-size:8.4vw; font-weight:900; line-height:1.25; letter-spacing:.06em; white-space:nowrap; text-shadow:0 0 3vw var(--g); margin:.6vw 0 1vw; }
-#entr .en-belt { width:30vw; height:1.5vw; margin:0 auto 2.2vw; border-radius:.25vw; position:relative; background:var(--b); box-shadow:0 0 2vw var(--g); }
-#entr .en-belt::after { content:''; position:absolute; right:3vw; top:0; bottom:0; width:4.5vw; background:var(--tip); }
-#entr .en-num { font-size:2.5vw; font-weight:500; color:#dfe3ee; }
-#entr .en-num b { font-size:5.2vw; font-weight:900; color:#f0c96a; margin:0 .12em; font-variant-numeric:tabular-nums; }
-#entr .en-num i { font-style:normal; display:inline-block; width:3vw; }
-#entr .en-msg { font-size:3vw; font-weight:700; margin-top:1.4vw; min-height:1.4em; }
-#entr.big .en-msg { font-size:4.6vw; font-weight:900; color:#f0c96a; text-shadow:0 0 2vw rgba(240,201,106,.7); }
-#entr.group .en-name { font-size:4.6vw; white-space:normal; padding:0 6vw; line-height:1.6; }
-#entr.group .en-name span { display:inline-block; margin:0 1.6vw; }
-#entr.group .en-belt { display:none; }
-@media (max-width:1024px) { html:not(.force-pc) #entr { display:none !important; } }
+#lx{position:fixed;inset:0;z-index:195;display:none;pointer-events:none;background:#050506;color:#f4f1ea;font-family:'Shippori Mincho B1','Noto Serif JP','Hiragino Mincho ProN',serif;overflow:hidden;--u:min(1vw,1.7778vh)}
+#lx .bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 62% at 50% 42%,var(--tint),transparent 72%)}
+#lx canvas{position:absolute;inset:0;width:100%;height:100%}
+#lx .st{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*56.25);transform:translate(-50%,-50%);text-align:center}
+#lx .st>div{position:absolute;left:0;right:0;opacity:0;will-change:transform,opacity}
+#lx .bl{top:15.5%;font:500 calc(var(--u)*1.7)/1 'Cinzel',serif;letter-spacing:.62em;text-indent:.62em;color:#c9a869}
+#lx .bl::before,#lx .bl::after{content:'';display:inline-block;width:calc(var(--u)*5);height:1px;background:linear-gradient(90deg,transparent,#c9a869);vertical-align:.32em;margin:0 1.6em}
+#lx .bl::after{background:linear-gradient(90deg,#c9a869,transparent)}
+#lx .nm{top:21.5%;font-weight:700;font-size:calc(var(--u)*8.8);line-height:1.35;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;color:#f4f1ea;background:linear-gradient(105deg,#f4f1ea 0 42%,#fff 47%,#e9cf96 50%,#fff 53%,#f4f1ea 58% 100%) no-repeat;background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#lx .nu{top:64.5%;display:flex;justify-content:center;align-items:stretch}
+#lx .nu span{min-width:calc(var(--u)*20);border-left:1px solid rgba(201,168,105,.35);font-size:calc(var(--u)*1.75);letter-spacing:.22em;text-indent:.22em;color:#b9b2a4}
+#lx .nu span:first-child{border:0}
+#lx .nu b{display:block;font:500 calc(var(--u)*6)/1.1 'Cormorant Garamond',serif;letter-spacing:.02em;color:#f4f1ea;margin-top:.12em;font-variant-numeric:lining-nums tabular-nums}
+#lx .nu i{font:500 calc(var(--u)*1.9)/1 'Shippori Mincho B1',serif;margin-left:.35em;color:#b9b2a4;letter-spacing:0}
+#lx .ms{top:86%;font-size:calc(var(--u)*2.7);letter-spacing:.32em;text-indent:.32em;color:#e6dfd0}
+/* 節目 */
+#lx .bigno{display:none;top:14%;font:500 calc(var(--u)*19)/1 'Cormorant Garamond',serif;letter-spacing:-.01em;font-variant-numeric:lining-nums;background:linear-gradient(160deg,#8d6a2c 0%,#f3dfa8 24%,#c1954a 43%,#fff3cf 55%,#b98a3d 72%,#ecd39a 100%);background-size:220% 220%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#lx.mile .bigno{display:block}#lx.mile .bl{top:9%}#lx.mile .nm{top:47.5%;font-size:calc(var(--u)*5)}#lx.mile .nu{display:none}#lx.mile .ms{top:79%;font-size:calc(var(--u)*3.3);color:#ecd39a}
+/* まとめて */
+#lx.grp .nm{top:25%;font-size:calc(var(--u)*3.7);line-height:1.95;white-space:normal;padding:0 calc(var(--u)*8);letter-spacing:.1em}
+#lx.grp .nm span{display:inline-block;margin:0 calc(var(--u)*1.9)}#lx.grp .nu{display:none}#lx.grp .ms{top:82%}
+/* 演出中は、隠れている後ろの画面の描画を止めて軽くする */
+html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visibility:hidden}
+@media (max-width:1024px){html:not(.force-pc) #lx{display:none !important}}
 </style>
-<div id="entr"><canvas width="960" height="540"></canvas><div class="en-c"><div class="en-top"></div><div class="en-name"></div><div class="en-belt"></div><div class="en-num"></div><div class="en-msg"></div></div></div>
+<div id="lx"><div class="bg"></div><div class="st"><div class="bl"></div><div class="bigno"></div><div class="nm"></div><div class="nu"></div><div class="ms"></div></div><canvas></canvas></div>
 <script>
 (function () {
   const ENTRANCE_ON = true;
@@ -2358,106 +2366,110 @@ fetchData();
   const DEMO = q.get('demo') === 'entrance';
   const enabled = q.get('entrance') !== '0' && (ENTRANCE_ON || q.get('entrance') === '1' || DEMO);   // ?entrance=0 で一時的に止められる
   const isMonitor = () => window.innerWidth > 1024 || document.documentElement.classList.contains('force-pc');
-  const root = document.getElementById('entr'), cv = root.querySelector('canvas'), g = cv.getContext('2d');
-  const el = k => root.querySelector('.en-' + k);
-  const W = 960, H = 540, CX = W / 2, CY = H * .47, DUR = 6.2;
-  // [光の色, 帯の色, 帯の先の色]
-  const COL = { white:['#dfe8ff','#f2f2f4','#15151a'], gray:['#b8c4d4','#9aa0a8','#15151a'], yellow:['#ffdc50','#f2c81e','#15151a'], orange:['#ff9c40','#f08020','#15151a'],
-    'orange-black':['#ff9c40','#f08020','#15151a'], green:['#4fe08a','#1f9d50','#15151a'], 'green-black':['#4fe08a','#1f9d50','#15151a'],
-    blue:['#4d8dff','#1f5fe0','#15151a'], purple:['#b06cff','#7a35c8','#15151a'], brown:['#e09a58','#7a4a22','#15151a'], black:['#ff5050','#101014','#c41e1e'] };
-  const sprites = {};
-  function sprite(c) {
-    if (sprites[c]) return sprites[c];
-    const o = document.createElement('canvas'); o.width = o.height = 64; const x = o.getContext('2d');
-    const r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    r.addColorStop(0, '#fff'); r.addColorStop(.16, c); r.addColorStop(.42, c + '50'); r.addColorStop(1, c + '00');
-    x.fillStyle = r; x.fillRect(0, 0, 64, 64); return sprites[c] = o;
-  }
-  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, out = v => 1 - Math.pow(1 - cl(v), 3);
-  const dot = (c, x, y, s, a) => { if (a <= 0 || s <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(sprite(c), x - s / 2, y - s / 2, s, s); };
-  const clean = n => esc(String(n || '').replace(/\s*F\+\s*$/, '').replace(/[ 　]+/g, ' ').trim());
-  const belt = m => COL[String(m.belt || '').trim()] || COL.white;
-
   // ---- ひとこと：節目 > はじめて > 久しぶり > 本日2回目 > もうすぐ節目 ----
   function message(m, before) {
     const t = Number(m.total) || 0;
-    if (t === 1) return ['ようこそ、柔術ギルドへ！', true];
-    if (t === 10 || t === 30 || (t && t % 50 === 0)) return ['通算 ' + t.toLocaleString() + '回 達成！', true];
+    if (t === 1) return ['ようこそ、柔術ギルドへ。', false];
+    if (t === 10 || t === 30 || (t && t % 50 === 0)) return ['通算 ' + t.toLocaleString() + '回、達成。', true];
     const last = before && Date.parse(before.lastCheckinAt);
-    if (last && Date.now() - last > 21 * 864e5) return ['おかえりなさい！', false];
-    if (Number(m.checkinCountToday) >= 2) return ['本日2回目！', false];
+    if (last && Date.now() - last > 21 * 864e5) return ['おかえりなさい。', false];
+    if (Number(m.checkinCountToday) >= 2) return ['本日、二度目の稽古。', false];
     const left = 50 - t % 50;
     if (left <= 5) return ['通算 ' + (t + left).toLocaleString() + '回まで、あと' + left + '回', false];
-    return ['今日もいい稽古を。', false];
+    return ['今日も、いい稽古を。', false];
   }
 
-  let sc = null;   // いま再生中の場面
-  function build(item) {
-    const group = item.list.length > 1, m = item.list[0].m, c = group ? ['#f0c96a'] : belt(m);
-    const msg = group ? ['今日も、一緒に。', false] : message(m, item.list[0].before);
-    root.className = (group ? 'group ' : '') + (msg[1] ? 'big' : '');
-    root.style.setProperty('--g', c[0]); root.style.setProperty('--b', c[1] || ''); root.style.setProperty('--tip', c[2] || '');
-    el('top').textContent = '今日の仲間　' + item.no + (group ? '人' : '人目');
-    el('name').innerHTML = group ? item.list.map(i => `<span style="text-shadow:0 0 1.6vw ${belt(i.m)[0]}">${clean(i.m.name)}</span>`).join('') : clean(m.name);
-    el('name').style.fontSize = '';
-    el('num').innerHTML = group ? '' : '今月<b class="a"></b>回目<i></i>通算<b class="b"></b>回';
-    el('msg').textContent = msg[0];
-    // 今月の稽古の数だけ、小さな光が名前のまわりを回る
-    const comets = item.list.map((i, k) => ({ c: belt(i.m)[0], a: Math.PI * (.75 + k * 2 / item.list.length), d: k * .07 }));
-    const orbit = []; const n = group ? 24 : Math.min(40, Number(m.monthly) || 1);
-    for (let i = 0; i < n; i++) orbit.push({ a: i / n * 6.283, c: group ? comets[i % comets.length].c : i % 4 ? c[0] : '#f0c96a', w: (i * 37 % 10) / 10 });
-    const sparks = []; const ns = msg[1] ? 150 : 80;
-    for (let i = 0; i < ns; i++) { const r = Math.random(); sparks.push({ a: Math.random() * 6.283, v: 90 + r * 330, s: 5 + Math.random() * 13, l: 1 + Math.random() * 1.6, c: i % 3 ? comets[i % comets.length].c : '#f0c96a' }); }
-    return { group, m, msg, comets, orbit, sparks, big: msg[1] };
-  }
-  function show(k, t, at, dy, scale) {
-    const p = out((t - at) / .55), e = el(k), z = scale ? 1 + (scale - 1) * (1 - p) : 1;
-    e.style.opacity = p; e.style.transform = `translateY(${(1 - p) * dy}vw) scale(${z})`;
-  }
-  const HIT = .75;
-  function draw(t) {
-    root.style.opacity = Math.min(cl(t / .35), cl((DUR - t) / .6));
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
-    // 1) 光が飛んでくる
-    sc.comets.forEach(k => {
-      for (let i = 0; i < 26; i++) {
-        const u = (t - .1 - k.d - i * .013) / (HIT - .1 - k.d); if (u <= 0 || u >= 1) continue;
-        const e = u * u * (3 - 2 * u), r = (1 - e) * 640, a = k.a + (1 - e) * 1.5;
-        dot(k.c, CX + Math.cos(a) * r, CY + Math.sin(a) * r * .62, (i ? 26 - i * .8 : 62), i ? .5 * (1 - i / 26) : 1);
-      }
-    });
-    const h = t - HIT;
-    if (h > 0) {
-      // 2) はじける
-      dot(sc.comets[0].c, CX, CY, 260 + 900 * out(h / .5), .9 * (1 - cl(h / .7)));
-      dot(sc.comets[0].c, CX, CY, 1150, .42 * cl(h / .5));
-      const rr = out(h / 1.1) * 560; g.globalAlpha = .7 * (1 - cl(h / 1.1)); g.strokeStyle = sc.comets[0].c; g.lineWidth = 3;
-      g.beginPath(); g.ellipse(CX, CY, rr, rr * .6, 0, 0, 6.283); g.stroke();
-      sc.sparks.forEach(p => { const q = h / p.l; if (q >= 1) return; const r = p.v * out(q) * 1.25; dot(p.c, CX + Math.cos(p.a) * r, CY + Math.sin(p.a) * r * .68 + 34 * q * q, p.s * (1 - q * .5), 1 - q); });
-      // 3) 今月の回数ぶんの光が回る
-      const op = out((h - .2) / 1.2);
-      sc.orbit.forEach((o, i) => { const a = o.a + t * .28, rx = 415 * op + o.w * 14, ry = 212 * op + o.w * 10; dot(o.c, CX + Math.cos(a) * rx, H / 2 + Math.sin(a) * ry, 24 + 5 * Math.sin(t * 3 + i), op); });
-    }
-    show('top', t, HIT + .35, 1, 0); show('name', t, HIT, 0, 1.5); show('belt', t, HIT + .3, 0, 0); show('num', t, HIT + .6, 1.4, 0); show('msg', t, HIT + 1.1, 1.4, sc.big ? 1.6 : 0);
-    if (!sc.group) {
-      const p = out((h - .6) / .9), mo = Number(sc.m.monthly) || 0, to = Number(sc.m.total) || 0;
-      root.querySelector('.a').textContent = Math.round(mo * p); root.querySelector('.b').textContent = Math.round(to - Math.min(to, 30) * (1 - p)).toLocaleString();
-    }
-  }
-
-  // ---- 効果音（外部ファイルなし）。音を出せない環境では、何もしない ----
-  let ac = null;
-  function chime(ctx, at, big) {
-    const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [587.33, 880, 1174.66];
-    notes.forEach((f, i) => [1, 2.01].forEach((k, j) => {
-      const o = ctx.createOscillator(), v = ctx.createGain(), s = at + HIT + i * .09;
-      o.frequency.value = f * k; v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(j ? .04 : .15, s + .012); v.gain.exponentialRampToValueAtTime(.0008, s + (big ? 2.4 : 1.7));
-      o.connect(v); v.connect(ctx.destination); o.start(s); o.stop(s + 2.5);
-    }));
-    const o = ctx.createOscillator(), v = ctx.createGain(), s = at + HIT;   // 低い「ドン」
-    o.frequency.setValueAtTime(130, s); o.frequency.exponentialRampToValueAtTime(42, s + .35);
-    v.gain.setValueAtTime(.4, s); v.gain.exponentialRampToValueAtTime(.001, s + .6); o.connect(v); v.connect(ctx.destination); o.start(s); o.stop(s + .65);
-  }
+const root=document.getElementById('lx'),cv=root.querySelector('canvas'),$=k=>root.querySelector('.'+k);
+// 画質（横の点数）。カクつくテレビでは自動で1段ずつ下げて、次回もその画質から始める
+const RESW=[960,720,512];let lv=0;try{lv=Math.min(2,Number(localStorage.getItem('guildEntrLv'))||0)}catch(e){}
+const setRes=()=>{cv.width=Number(q.get('res'))||RESW[lv];cv.height=Math.round(cv.width*.5625)};setRes();
+// 帯の色（絹の地の色）、英語名、先端の色
+const B={white:[[.86,.84,.80],'WHITE'],gray:[[.42,.44,.47],'GRAY'],yellow:[[.86,.66,.12],'YELLOW'],orange:[[.84,.38,.08],'ORANGE'],green:[[.06,.36,.20],'GREEN'],blue:[[.05,.17,.55],'BLUE'],purple:[[.27,.09,.42],'PURPLE'],brown:[[.30,.15,.07],'BROWN'],black:[[.045,.045,.052],'BLACK'],gold:[[.72,.52,.22],'']};
+let gl=null,U={};
+function initGL(){
+ try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){gl=null}
+ if(!gl)return;U={};
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision highp float;uniform vec2 r;uniform float t,cy,hh,lead,tail,n,tab,amp;uniform vec3 c[6];uniform vec3 tc;
+ const float PI=3.14159265;
+ void main(){vec2 P=vec2(gl_FragCoord.x/r.x*1920.,(1.-gl_FragCoord.y/r.y)*1080.);vec4 o=vec4(0.);
+ for(int i=0;i<6;i++){float k=float(i);if(k>=n)break;float x=P.x,off=(k-(n-1.)*.5);
+  float ph=k*.55,a1=x*.0024-t*.62+ph,a2=x*.0051+t*.41+ph*1.7;
+  float yc=cy+off*hh*2.35+amp*(sin(a1)*34.+sin(a2)*13.),sl=amp*(cos(a1)*.0816+cos(a2)*.0663);
+  float xt=mix(420.,1180.,fract(k*.37+.12))+sin(t*.35+k)*90.,s=clamp((x-xt+250.)/500.,0.,1.);s=s*s*(3.-2.*s);
+  float tw=PI*s*step(.5,amp),w=cos(tw),aw=max(abs(w),.035);
+  float d=(P.y-yc)/(hh*sqrt(1.+sl*sl)),v=d/aw;
+  float px=1.6*1080./r.y/(hh*aw);float m=smoothstep(1.+px,1.-px,abs(v));
+  // 影
+  float sh=exp(-pow(max(abs((P.y-yc-hh*.55)/(hh*1.25)),0.),2.)*1.6)*.55;
+  float L=lead-k*70.+sin(v*1.3)*26.,T=tail-k*70.;float e=smoothstep(L,L-26.,x)*smoothstep(T-26.,T,x);
+  // 布のうねりと光沢
+  // 斜めに流れるひだ。閉じた輪にならないよう、位相は一方向に進める
+  float q=x*.0074+v*.62-t*.55+ph*.9+.75*sin(x*.0031-t*.33+ph)+.28*sin(x*.0127+v*.9+t*.4)+.22*v*v+(1.-aw)*1.1;
+  float w1=.5+.5*sin(q),w2=.5+.5*sin(q*1.93+1.1+.5*sin(x*.0019+t*.2));
+  float df=.30+.50*w1*w1+.20*w2,sp=pow(w1,9.),sp2=pow(w2,14.)*(.35+.65*w1);
+  vec3 b=c[i];float tb=smoothstep(1392.,1394.,x)*smoothstep(1566.,1564.,x)*tab;b=mix(b,tc,tb);
+  float lum=dot(b,vec3(.3,.59,.11));vec3 hi=mix(b*2.6+.10,vec3(1.,.97,.90),.42);
+  float st=.93+.07*cos(v*PI*6.);st*=1.-.30*smoothstep(.80,.84,abs(v))*smoothstep(.90,.86,abs(v));
+  float we=.985+.015*sin(x*1.9+P.y*2.3);
+  vec3 col=b*(.16+1.12*df*df)*st*we+hi*(sp*(.50-.20*lum)+sp2*.16)*st;
+  if(w<0.)col*=.74;col*=1.-.45*pow(abs(v),6.);
+  o.rgb=o.rgb*(1.-sh*e*(1.-m));o.a=o.a+sh*e*(1.-m)*(1.-o.a);
+  float A=m*e;o=vec4(col*A,A)+o*(1.-A);}
+ gl_FragColor=o;}`;
+ const mk=(ty,s)=>{const h=gl.createShader(ty);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));return h};
+ const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+ ['r','t','cy','hh','lead','tail','n','tab','amp','c','tc'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});cv.addEventListener('webglcontextrestored',initGL);
+initGL();   // 帯が描けないテレビでも、名前と数字はそのまま出る
+const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*v*(v*(6*v-15)+10)},out=v=>1-Math.pow(1-cl(v),4),mix=(a,b,k)=>a+(b-a)*k;
+const DUR=6.4,clean=n=>esc(String(n||"").replace(/\s*F\+\s*$/,"").replace(/[ 　]+/g," ").trim()),beltOf=m=>B[String(m.belt||"").trim().split("-")[0]]||B.white;
+let S;
+function build(item){
+ const grp=item.list.length>1,m=item.list[0].m,ms=grp?['今日も、一緒に。',false]:message(m,item.list[0].before),mile=ms[1];
+ root.className=grp?'grp':mile?'mile':'';
+ const cs=grp?item.list.map(x=>beltOf(x.m)[0]):[mile?B.gold[0]:beltOf(m)[0]];
+ const c0=grp?[.5,.4,.25]:cs[0],mx=Math.max(...c0);root.style.setProperty('--tint',`rgba(${c0.map(v=>Math.round(v/mx*150)).join(',')},.22)`);
+ $('bl').textContent=grp?'TOGETHER':beltOf(m)[1]+' BELT';
+ $('nm').innerHTML=grp?item.list.map(x=>`<span>${clean(x.m.name)}</span>`).join(''):clean(m.name);
+ const total=(Number(m.total)||0).toLocaleString();
+ $('bigno').textContent=mile?total:'';
+ $('nu').innerHTML=grp?'':`<span>今日の仲間<b>${item.no}<i>人目</i></b></span><span>今月の稽古<b>${Number(m.monthly)||0}<i>回</i></b></span><span>通算の稽古<b>${total}<i>回</i></b></span>`;
+ $('ms').textContent=ms[0];
+ S={grp,mile,cs,big:mile,y1:grp?742:mile?736:572,h1:grp?15:46,red:!grp&&!mile&&beltOf(m)===B.black};
+}
+// 長い名前・人数が多いときは、収まるまで文字を小さくする（表示してから測る）
+function fit(){
+ const n=$('nm'),st=root.querySelector('.st');n.style.fontSize='';n.style.transform='none';
+ const ok=()=>S.grp?n.offsetHeight<=st.offsetHeight*.27:(()=>{const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect().width<=st.offsetWidth*.86})();
+ let z=parseFloat(getComputedStyle(n).fontSize);for(let k=0;k<24&&!ok();k++){z*=.95;n.style.fontSize=z+'px'}
+}
+const show=(k,t,at,d,dy)=>{const p=out((t-at)/d),e=$(k);e.style.opacity=p;e.style.transform=`translate3d(0,${(1-p)*dy}%,0)`};
+function draw(t){
+ const ex=sm((t-DUR+.75)/.7);
+ root.style.opacity=cl(t/.22)*(1-sm((t-DUR+.4)/.4));
+ // 帯：広い絹が横切って画面を覆い、細くなりながら下りて、名前が現れる
+ const go=sm((t-.52)/.95),n=S.cs.length;
+ const lead=mix(-160,2100+n*70,1-Math.pow(1-cl((t-.05)/.55),2.2)),cy=mix(S.mile?500:400,S.y1,go),hh=mix(S.grp?300/n:S.mile?330:215,S.h1,go);
+ if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,t+2.2);gl.uniform1f(U.cy,cy);gl.uniform1f(U.hh,hh);gl.uniform1f(U.lead,lead);gl.uniform1f(U.tail,mix(-300,2300+n*70,ex));gl.uniform1f(U.n,n);
+  gl.uniform1f(U.tab,S.grp||S.mile?0:sm((t-.9)/.5));gl.uniform1f(U.amp,mix(.45,1,go));const f=new Float32Array(18);S.cs.forEach((c,i)=>f.set(c,i*3));gl.uniform3fv(U.c,f);S.red?gl.uniform3f(U.tc,.55,.03,.04):gl.uniform3f(U.tc,.035,.035,.04);
+  gl.drawArrays(gl.TRIANGLES,0,3);}
+ // 名前は帯の下で用意しておく（帯が下りると見える）
+ const nm=$('nm'),z=1.05-.05*out((t-.5)/2.6);nm.style.opacity=t>.5?1:0;nm.style.transform=`scale(${z})`;nm.style.backgroundPosition=mix(100,0,sm((t-1.25)/1.9))+'% 0';
+ const bn=$('bigno');bn.style.opacity=t>.5?1:0;bn.style.transform=`scale(${z})`;bn.style.backgroundPosition=mix(0,100,sm((t-.7)/3.2))+'% 50%';
+ show('bl',t,1.05,.9,60);show('nu',t,1.35,1,14);show('ms',t,1.85,1.1,40);
+}
+// 音：低く柔らかい和音（やや遅れて高い音が重なる）
+function chime(ctx,at,mile){
+ const N=mile?[[73.4,.0,.20],[146.8,.0,.13],[220,.06,.09],[370,.14,.075],[554.4,.24,.05],[740,.36,.045],[1108.7,.52,.026]]:[[73.4,.0,.20],[146.8,.0,.12],[220,.06,.08],[370,.14,.065],[659.3,.26,.035]];
+ N.forEach(([f,d,g])=>[[1,1],[2,.22],[3.01,.06]].forEach(([k,a])=>{const o=ctx.createOscillator(),v=ctx.createGain(),s=at+.5+d;o.frequency.value=f*k;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g*a,s+.05);v.gain.exponentialRampToValueAtTime(.0004,s+(mile?4.6:3.6)/Math.sqrt(k));o.connect(v);v.connect(ctx.destination);o.start(s);o.stop(s+5)}));
+ // 絹のすれる音
+ const n=ctx.sampleRate*.9|0,bf=ctx.createBuffer(1,n,ctx.sampleRate),da=bf.getChannelData(0);let y=0;for(let i=0;i<n;i++){y+=.25*((Math.random()*2-1)-y);da[i]=y*Math.pow(Math.sin(Math.PI*i/n),2)}
+ const b=ctx.createBufferSource(),h=ctx.createBiquadFilter(),v=ctx.createGain();b.buffer=bf;h.type='bandpass';h.frequency.setValueAtTime(900,at);h.frequency.linearRampToValueAtTime(3200,at+.8);h.Q.value=.6;v.gain.value=.16;b.connect(h);h.connect(v);v.connect(ctx.destination);b.start(at+.02);
+}
   function sound(big) {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -2473,14 +2485,20 @@ fetchData();
     // 節目の人は、混んでいても1人で登場する
     const star = wait.findIndex(i => message(i.m, i.before)[1]);
     const list = star >= 0 ? wait.splice(star, 1) : wait.length >= 3 ? wait.splice(0, 6) : wait.splice(0, 1);
-    try { sc = build({ list, no: list.length > 1 ? Math.max(...list.map(i => i.today || i.no)) : list[0].no }); } catch (e) { console.error('[entrance]', e); next(); return; }
-    root.style.display = 'block'; sound(sc.big);
+    try { build({ list, no: list.length > 1 ? Math.max(...list.map(i => i.today || i.no)) : list[0].no }); } catch (e) { console.error('[entrance]', e); next(); return; }
+    root.style.display = 'block'; document.documentElement.classList.remove('en-play'); fit(); sound(S.big); let sum = 0, cnt = 0, prev = 0;
     let t0 = null;
-    const end = () => { root.style.display = 'none'; setTimeout(next, 250); };
+    const end = () => {
+      root.style.display = 'none'; document.documentElement.classList.remove('en-play');
+      if (cnt > 15 && sum / cnt > 42 && lv < 2) { lv++; setRes(); try { localStorage.setItem('guildEntrLv', lv); } catch (e) {} }   // 24コマ/秒を下回ったら画質を1段下げる
+      setTimeout(next, 250);
+    };
     const step = now => {
       if (t0 === null) t0 = now;
       const t = (now - t0) / 1000;
       if (t >= DUR) return end();
+      if (t > .6 && t < 3 && prev) { sum += now - prev; cnt++; } prev = now;
+      document.documentElement.classList.toggle('en-play', t > .4 && t < DUR - .6);
       try { draw(t); } catch (e) { console.error('[entrance]', e); return end(); }
       requestAnimationFrame(step);
     };
@@ -2504,7 +2522,10 @@ fetchData();
     const today = after.filter(m => m.checkedInToday).length;
     push(hits.map((m, i) => ({ m, before: old.get(key(m)), no: Math.max(1, today - hits.length + i + 1), today })), effect ? 3500 : 0);   // 称号・昇格の演出が出るときは、そのあとに
   };
-  window.guildEntranceTest = { build: i => { sc = build(i); root.style.display = 'block'; return sc.big; }, draw, chime, DUR };
+  window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, DUR };
+  // 名前に使う字の書体を先に読み込んでおく（最初の登場で字体が切り替わるのを防ぐ）
+  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELT'); } catch (e) {} };
+  if (enabled && isMonitor()) { setTimeout(warm, 1500); setTimeout(warm, 8000); setInterval(warm, 3600 * 1000); }
 
   if (DEMO) {
     const ago = d => new Date(Date.now() - d * 864e5).toISOString();
