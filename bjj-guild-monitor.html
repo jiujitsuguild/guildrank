@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.3</span>
+      <span class="version-tag">v5.4</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2140,7 +2140,7 @@ fetchData();
 </script>
 <!-- 🏆 GUILD CUP 当日バナー ここまで -->
 
-<!-- 🎄 CHRISTMAS（期間限定）— 12/1〜12/26(JST)の間だけ、モニターをクリスマス版にする（壁紙・雪・電飾・ヘッダー表示・BGM追加）。
+<!-- 🎄 CHRISTMAS（期間限定）— 12/1〜12/24(JST)の間だけ、モニターをクリスマス版にする（壁紙・雪・電飾・ヘッダー表示・BGM追加）。
      期間外は何も起きない（自動で通常表示に戻る）。確認用：URLに ?xmas=1 で強制表示、?xmas=0 で強制非表示。
      ・ON/OFFは「日付」だけで決める（画面幅などで途中で切り替わらないように）。日付が変わったときだけ判定し直す。
      ・軽量化：雪と電飾はCSSアニメーション（毎フレームのJS描画なし）。壁紙の暗さは画像に焼き込み済み（重ね塗りなし）。
@@ -2162,7 +2162,7 @@ fetchData();
 </style>
 <script>
 (function () {
-  const XMAS_FROM = '2026-12-01', XMAS_TO = '2026-12-26';   // 表示する期間（日本時間・両端を含む）
+  const XMAS_FROM = '2026-12-01', XMAS_TO = '2026-12-24';   // 表示する期間（日本時間・両端を含む）
   const FLAKES = 34;                                          // 雪の数（TVの負荷を抑えるため少なめ）
   const BULBS = ['#c41e1e', '#f0d070', '#fff3d0', '#3f9a62'];
 
@@ -2208,7 +2208,7 @@ fetchData();
     const on = shouldShow(), root = document.documentElement;
     root.classList.toggle('xm-on', on);
     const chip = document.querySelector('.season-chip'), n = chip && chip.firstChild;
-    if (n && n.nodeType === 3) n.nodeValue = on ? '✦ Merry Christmas 2026' : '⚔ Season 2026';
+    if (on && n && n.nodeType === 3) n.nodeValue = '✦ Merry Christmas 2026';   // 期間外の表示は、下の正月ブロックが決める
     if (on) build();
     // 12/24・12/25 は下にひとこと（確認用：?xmas=1&xmasday=eve）
     const L = document.getElementById('xmasLayer');
@@ -2227,6 +2227,68 @@ fetchData();
 </script>
 <!-- 🎄 CHRISTMAS ここまで -->
 
+<!-- 🎍 NEW YEAR（期間限定）— 2026/12/25〜2027/1/11(JST) は正月版（壁紙・注連縄・梅の花びら・ヘッダー表示）。BGMは通常の曲。
+     年内は「よいお年を」、1/1の0時から「謹賀新年 2027」に自動で切り替わり、期間が終わると通常表示に戻る。
+     確認用：?ny=dec（年末の表示）／?ny=jan（年始の表示）／?ny=0（止める）。ON/OFFは日付だけで決める。 -->
+<style id="nyStyle">
+  html.ny-on .scale-wrapper { background-image:url('guild-bg-newyear.jpg'); }
+  #nyLayer { position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; display:none; }
+  html.ny-on #nyLayer { display:block; }
+  html.en-play #nyLayer { visibility:hidden; }
+  .ny-rope { position:absolute; top:0; left:0; width:1920px; height:78px; }
+  .ny-petal { position:absolute; top:-26px; width:16px; height:16px; animation:nyFall linear infinite; }
+  .ny-petal i { display:block; width:100%; height:100%; border-radius:62% 38% 58% 42%; animation:nyTurn 5s ease-in-out infinite alternate; }
+  .ny-petal.k i { border-radius:1px; }
+  @keyframes nyFall { from { transform:translate3d(0,0,0); } to { transform:translate3d(var(--dx),1130px,0); } }
+  @keyframes nyTurn { from { transform:rotate(-40deg) scaleX(1); } to { transform:rotate(150deg) scaleX(.45); } }
+  html.ny-on .list-col { background:rgba(5,9,22,.62); box-shadow:0 0 0 14px rgba(5,9,22,.62); border-radius:2px; }   /* 太陽や雪の上でも表が読めるように */
+  html.ny-on .season-chip { color:#ffe3a6; border-color:rgba(226,170,80,.8); background:linear-gradient(135deg,rgba(196,30,30,.42),rgba(120,16,20,.30)); }
+</style>
+<script>
+(function () {
+  const FROM = '2026-12-25', TO = '2027-01-11', YEAR = '2027';   // 1/11は鏡開き
+  const PETALS = 20;                                             // 花びらと金箔の数（少なめで軽く）
+  const jstDate = () => {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  };
+  const q = new URLSearchParams(location.search).get('ny');
+  // 'dec'：年末 / 'jan'：年始 / ''：通常
+  function phase() {
+    if (q === '0') return ''; if (q === 'dec' || q === 'jan') return q;
+    const d = jstDate(); return d < FROM || d > TO ? '' : d < YEAR + '-01-01' ? 'dec' : 'jan';
+  }
+  function build() {
+    const screen = document.getElementById('pcScreen');
+    if (!screen || document.getElementById('nyLayer')) return;
+    // 注連縄：上辺の縄。紙垂は、題名・中央の表示・時計にかからない位置だけに下げる
+    let tw = '';
+    for (let x = -10; x < 1930; x += 15) tw += `<path d="M${x} 15C${x + 5} 13 ${x + 13} 5 ${x + 17} 1" />`;
+    const sh = x => `<g transform="translate(${x} 12)"><path d="M0 0H15L12 15H25L20 31H33L25 52L28 35H15L19 19H4Z" fill="#f6f3ea"/><path d="M12 15H25L24 18H11ZM20 31H33L32 34H19Z" fill="#b9b4a5"/></g>`;
+    const ta = x => `<g transform="translate(${x} 13)" stroke="#d3a95a" stroke-width="1.7" stroke-linecap="round"><path d="M0 0L-7 27M0 0L-3.4 30M0 0L0 31M0 0L3.4 30M0 0L7 27"/><path d="M-4 7H4" stroke="#b3201f" stroke-width="3"/></g>`;
+    let h = `<svg class="ny-rope" viewBox="0 0 1920 78"><rect y="0" width="1920" height="15" fill="#b98d45"/><rect y="0" width="1920" height="4" fill="#dcb873"/><rect y="12" width="1920" height="3" fill="#7d5a26"/><g fill="none" stroke="#6f4f20" stroke-width="2">${tw}</g>${[638, 1296, 1446, 1592].map(sh).join('')}${[592, 1386, 1534].map(ta).join('')}</svg>`;
+    const C = ['#f2b6c0', '#e87f92', '#fbe3e6', '#d9485a'], G = ['#f0d08a', '#d9ab55'];
+    for (let i = 0; i < PETALS; i++) {
+      const g = i % 4 === 3, r = g ? 5 + Math.random() * 4 : 10 + Math.random() * 8, dur = 20 + Math.random() * 20;
+      h += `<div class="ny-petal${g ? ' k' : ''}" style="left:${((i + Math.random()) / PETALS * 1920).toFixed(0)}px;width:${r.toFixed(0)}px;height:${r.toFixed(0)}px;opacity:${(.5 + Math.random() * .4).toFixed(2)};--dx:${(Math.random() * 260 - 60).toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s"><i style="background:${(g ? G : C)[i % (g ? 2 : 4)]};animation-delay:-${(Math.random() * 5).toFixed(1)}s"></i></div>`;
+    }
+    const L = document.createElement('div'); L.id = 'nyLayer'; L.innerHTML = h; screen.appendChild(L);
+  }
+  function apply() {
+    if (window.guildXmasOn && window.guildXmasOn()) { document.documentElement.classList.remove('ny-on'); return; }
+    const p = phase(), chip = document.querySelector('.season-chip'), n = chip && chip.firstChild;
+    document.documentElement.classList.toggle('ny-on', !!p);
+    if (n && n.nodeType === 3) n.nodeValue = p === 'jan' ? '✦ 謹賀新年 ' + YEAR : p === 'dec' ? '✦ よいお年を　2026 → ' + YEAR : '⚔ Season ' + jstDate().slice(0, 4);
+    if (p) build();
+  }
+  let last = null;
+  const check = () => { const d = jstDate(); if (d !== last) { last = d; apply(); } };
+  check(); setInterval(check, 60 * 1000);
+})();
+</script>
+<!-- 🎍 NEW YEAR ここまで -->
+
+
 <!-- 🎵 GUILD BGM（常設）— モニター/TV表示のときだけ、ギルドのBGMをシャッフルで連続再生する。
      曲を足す・変えるときは、下の TRACKS に「ファイル名」と「gain（音量補正 0〜1）」を書き足すだけ。
      gain はファイルごとの音量差を揃えるため（1が基準、小さいほど静かになる）。
@@ -2240,7 +2302,7 @@ fetchData();
     { src: 'guild-bgm-2.mp3', gain: 0.78 },  // 少し前向き（-2.2dB 補正）
     { src: 'guild-bgm-3.mp3', gain: 0.81 },  // 静かめ（-1.8dB 補正）
   ];
-  const XMAS_TRACK = { src: 'guild-bgm-xmas.mp3', gain: 0.85 };   // クリスマス期間（12/1〜12/26）は、この曲だけを流す（期間外は通常の3曲のシャッフル）
+  const XMAS_TRACK = { src: 'guild-bgm-xmas.mp3', gain: 0.85 };   // クリスマス期間（12/1〜12/24）は、この曲だけを流す（期間外は通常の3曲のシャッフル）
   const BASE_VOLUME = 0.35;   // 常時流しっぱなしなので控えめに（受付での会話や指導の声を邪魔しない）
 
   // ---- 表示条件：モニター/TV表示のときだけ（スマホのチェックイン画面では鳴らさない） ----
