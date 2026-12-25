@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.2</span>
+      <span class="version-tag">v5.3</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2327,7 +2327,7 @@ fetchData();
 
 
 <!-- =====================================================================
-     入場演出：チェックインした人の帯の色のサテンが画面をすべり、名前が現れる（デザインの元は entrance-lux.html）
+     入場演出：チェックインした人の帯が画面をすべり、名前が現れる
      ・ENTRANCE_ON を true にすると本番で有効。false の間は ?entrance=1 を付けた画面だけ有効
      ・?demo=entrance でデモを再生（データは変更しない）
      ===================================================================== -->
@@ -2338,9 +2338,10 @@ fetchData();
 #lx canvas{position:absolute;inset:0;width:100%;height:100%}
 #lx .st{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*56.25);transform:translate(-50%,-50%);text-align:center}
 #lx .st>div{position:absolute;left:0;right:0;opacity:0;will-change:transform,opacity}
-#lx .bl{top:15.5%;font:500 calc(var(--u)*1.7)/1 'Cinzel',serif;letter-spacing:.62em;text-indent:.62em;color:#c9a869}
+#lx .bl{top:13.5%;font:500 calc(var(--u)*1.7)/1 'Cinzel',serif;letter-spacing:.62em;text-indent:.62em;color:#c9a869}
 #lx .bl::before,#lx .bl::after{content:'';display:inline-block;width:calc(var(--u)*5);height:1px;background:linear-gradient(90deg,transparent,#c9a869);vertical-align:.32em;margin:0 1.6em}
 #lx .bl::after{background:linear-gradient(90deg,#c9a869,transparent)}
+#lx .bl em{font:700 1.75em/1 'Shippori Mincho B1',serif;letter-spacing:.2em;margin-right:.7em;vertical-align:-.12em;color:#f0d9a4}
 #lx .nm{top:21.5%;font-weight:700;font-size:calc(var(--u)*8.8);line-height:1.35;letter-spacing:.14em;text-indent:.14em;white-space:nowrap;color:#f4f1ea;background:linear-gradient(105deg,#f4f1ea 0 42%,#fff 47%,#e9cf96 50%,#fff 53%,#f4f1ea 58% 100%) no-repeat;background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #lx .nu{top:64.5%;display:flex;justify-content:center;align-items:stretch}
 #lx .nu span{min-width:calc(var(--u)*20);border-left:1px solid rgba(201,168,105,.35);font-size:calc(var(--u)*1.75);letter-spacing:.22em;text-indent:.22em;color:#b9b2a4}
@@ -2350,7 +2351,7 @@ fetchData();
 #lx .ms{top:86%;font-size:calc(var(--u)*2.7);letter-spacing:.32em;text-indent:.32em;color:#e6dfd0}
 /* 節目 */
 #lx .bigno{display:none;top:14%;font:500 calc(var(--u)*19)/1 'Cormorant Garamond',serif;letter-spacing:-.01em;font-variant-numeric:lining-nums;background:linear-gradient(160deg,#8d6a2c 0%,#f3dfa8 24%,#c1954a 43%,#fff3cf 55%,#b98a3d 72%,#ecd39a 100%);background-size:220% 220%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-#lx.mile .bigno{display:block}#lx.mile .bl{top:9%}#lx.mile .nm{top:47.5%;font-size:calc(var(--u)*5)}#lx.mile .nu{display:none}#lx.mile .ms{top:79%;font-size:calc(var(--u)*3.3);color:#ecd39a}
+#lx.mile .bigno{display:block}#lx.mile .bl{top:7%}#lx.mile .nm{top:47.5%;font-size:calc(var(--u)*5)}#lx.mile .nu{display:none}#lx.mile .ms{top:79%;font-size:calc(var(--u)*3.3);color:#ecd39a}
 /* まとめて */
 #lx.grp .nm{top:25%;font-size:calc(var(--u)*3.7);line-height:1.95;white-space:normal;padding:0 calc(var(--u)*8);letter-spacing:.1em}
 #lx.grp .nm span{display:inline-block;margin:0 calc(var(--u)*1.9)}#lx.grp .nu{display:none}#lx.grp .ms{top:82%}
@@ -2417,20 +2418,22 @@ const root=document.getElementById('lx'),cv=root.querySelector('.rb'),fx=root.qu
 const RESW=[960,720,512];let lv=0;try{lv=Math.min(2,Number(localStorage.getItem('guildEntrLv'))||0)}catch(e){}
 const setRes=()=>{cv.width=Number(q.get('res'))||RESW[lv];cv.height=Math.round(cv.width*.5625)};setRes();
 // 帯の色（絹の地の色）、英語名、先端の色
-const B={white:[[.86,.84,.80],'WHITE'],gray:[[.42,.44,.47],'GRAY'],yellow:[[.86,.66,.12],'YELLOW'],orange:[[.84,.38,.08],'ORANGE'],green:[[.06,.36,.20],'GREEN'],blue:[[.05,.17,.55],'BLUE'],purple:[[.27,.09,.42],'PURPLE'],brown:[[.30,.15,.07],'BROWN'],black:[[.045,.045,.052],'BLACK'],gold:[[.72,.52,.22],'']};
+const B={white:[[.95,.95,.93],'WHITE','白帯'],gray:[[.56,.59,.63],'GRAY','灰帯'],yellow:[[1,.82,.07],'YELLOW','黄帯'],orange:[[1,.47,.04],'ORANGE','オレンジ帯'],green:[[.05,.62,.28],'GREEN','緑帯'],blue:[[.06,.33,.94],'BLUE','青帯'],purple:[[.52,.17,.84],'PURPLE','紫帯'],brown:[[.53,.28,.12],'BROWN','茶帯'],black:[[.085,.085,.095],'BLACK','黒帯'],gold:[[.72,.52,.22],'','']};
+// 「orange-black」のような2色の帯は、中央に2色目の線を入れる
+const MID={black:[.07,.07,.08],white:[.95,.95,.93]},midOf=m=>MID[String(m.belt||'').trim().split('-')[1]]||null;
 let gl=null,U={};
 function initGL(){
  try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false})}catch(e){gl=null}
  if(!gl)return;U={};
  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
- const fs=`precision highp float;uniform vec2 r;uniform float t,cy,hh,lead,tail,n,tab,amp;uniform vec3 c[6];uniform vec3 tc;
+ const fs=`precision highp float;uniform vec2 r;uniform float t,cy,hh,lead,tail,n,tab,amp,silk;uniform vec3 c[6];uniform vec4 md[6];
  const float PI=3.14159265;
  void main(){vec2 P=vec2(gl_FragCoord.x/r.x*1920.,(1.-gl_FragCoord.y/r.y)*1080.);vec4 o=vec4(0.);
  for(int i=0;i<6;i++){float k=float(i);if(k>=n)break;float x=P.x,off=(k-(n-1.)*.5);
-  float ph=k*.55,a1=x*.0024-t*.62+ph,a2=x*.0051+t*.41+ph*1.7;
+  float ph=k*.06,a1=x*.0024-t*.62+ph,a2=x*.0051+t*.41+ph*1.7;
   float yc=cy+off*hh*2.35+amp*(sin(a1)*34.+sin(a2)*13.),sl=amp*(cos(a1)*.0816+cos(a2)*.0663);
   float xt=mix(420.,1180.,fract(k*.37+.12))+sin(t*.35+k)*90.,s=clamp((x-xt+250.)/500.,0.,1.);s=s*s*(3.-2.*s);
-  float tw=PI*s*step(.5,amp),w=cos(tw),aw=max(abs(w),.035);
+  float tw=0.,w=cos(tw),aw=max(abs(w),.035);
   float d=(P.y-yc)/(hh*sqrt(1.+sl*sl)),v=d/aw;
   float px=1.6*1080./r.y/(hh*aw);float m=smoothstep(1.+px,1.-px,abs(v));
   // 影
@@ -2441,19 +2444,30 @@ function initGL(){
   float q=x*.0074+v*.62-t*.55+ph*.9+.75*sin(x*.0031-t*.33+ph)+.28*sin(x*.0127+v*.9+t*.4)+.22*v*v+(1.-aw)*1.1;
   float w1=.5+.5*sin(q),w2=.5+.5*sin(q*1.93+1.1+.5*sin(x*.0019+t*.2));
   float df=.30+.50*w1*w1+.20*w2,sp=pow(w1,9.),sp2=pow(w2,14.)*(.35+.65*w1);
-  vec3 b=c[i];float tb=smoothstep(1392.,1394.,x)*smoothstep(1566.,1564.,x)*tab;b=mix(b,tc,tb);
+  vec3 b=c[i];float dk=step(dot(b,vec3(.3,.59,.11)),.15);
+  b=mix(b,md[i].rgb,md[i].a*smoothstep(.27,.25,abs(v)));
+  float tb=smoothstep(1392.,1394.,x)*smoothstep(1586.,1584.,x)*tab;b=mix(b,mix(vec3(.07,.07,.08),vec3(.86,.05,.07),dk),tb);
   float lum=dot(b,vec3(.3,.59,.11));vec3 hi=mix(b*2.6+.10,vec3(1.,.97,.90),.42);
   float st=.93+.07*cos(v*PI*6.);st*=1.-.30*smoothstep(.80,.84,abs(v))*smoothstep(.90,.86,abs(v));
   float we=.985+.015*sin(x*1.9+P.y*2.3);
   vec3 col=b*(.16+1.12*df*df)*st*we+hi*(sp*(.50-.20*lum)+sp2*.16)*st;
-  if(w<0.)col*=.74;col*=1.-.45*pow(abs(v),6.);
+  // 木綿の帯：色はそのまま。縫い目の溝・織り目・ふちの丸みだけを付ける
+  float g=fract((v*.5+.5)*8.),near=smoothstep(200.,70.,hh);
+  float gr=smoothstep(.16,.0,min(g,1.-g))*step(abs(v),.93);
+  float dash=mix(1.,.55+.45*step(.38,fract(x/15.+floor((v*.5+.5)*8.+.5)*.37)),near);
+  float rib=.965+.035*sin((x+P.y*.9)*1.15);
+  float lit=(1.03-.10*v)*(1.-.34*pow(abs(v),7.))*rib*(1.+.07*sin(x*.0042-t*1.1));
+  vec3 cot=b*lit*(1.-.30*gr*dash)+vec3(.05)*gr*dash*step(lum,.15);
+  cot+=vec3(.95,.93,.90)*(.05+.17*step(lum,.15))*smoothstep(.80,.97,-v);
+  cot+=step(lum,.15)*vec3(.035)*(1.-abs(v));
+  col=mix(cot,col*(1.-.45*pow(abs(v),6.)),silk);
   o.rgb=o.rgb*(1.-sh*e*(1.-m));o.a=o.a+sh*e*(1.-m)*(1.-o.a);
   float A=m*e;o=vec4(col*A,A)+o*(1.-A);}
  gl_FragColor=o;}`;
  const mk=(ty,s)=>{const h=gl.createShader(ty);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));return h};
  const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){gl=null;return}gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
- ['r','t','cy','hh','lead','tail','n','tab','amp','c','tc'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ ['r','t','cy','hh','lead','tail','n','tab','amp','silk','c','md'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
 }
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});cv.addEventListener('webglcontextrestored',initGL);
 initGL();   // 帯が描けないテレビでも、名前と数字はそのまま出る
@@ -2463,9 +2477,9 @@ let S;
 function build(item){
  const grp=item.list.length>1,m=item.list[0].m,ms=grp?[null,false]:message(m,item.list[0].before),mile=ms[1];
  root.className=grp?'grp':mile?'mile':'';
- const cs=grp?item.list.map(x=>beltOf(x.m)[0]):[mile?B.gold[0]:beltOf(m)[0]];
- const c0=grp?[.5,.4,.25]:cs[0],mx=Math.max(...c0);root.style.setProperty('--tint',`rgba(${c0.map(v=>Math.round(v/mx*150)).join(',')},.22)`);
- $('bl').textContent=grp?'TOGETHER':beltOf(m)[1]+' BELT';
+ const cs=item.list.map(x=>beltOf(x.m)[0]),mids=item.list.map(x=>midOf(x.m));   // 帯は、いつも本人の色
+ const c0=grp||mile?[.5,.4,.25]:cs[0],mx=Math.max(...c0);root.style.setProperty('--tint',`rgba(${c0.map(v=>Math.round(v/mx*170)).join(',')},${grp||mile?.22:.34})`);
+ $('bl').innerHTML=grp?'TOGETHER':'<em>'+beltOf(m)[2]+'</em>'+beltOf(m)[1]+' BELT';
  $('nm').innerHTML=grp?item.list.map(x=>`<span>${clean(x.m.name)}</span>`).join(''):clean(m.name);
  const total=(Number(m.total)||0).toLocaleString();
  $('bigno').textContent=mile?total:'';
@@ -2473,7 +2487,7 @@ function build(item){
  $('ms').textContent=ms[0]||phrase(grp?'group':/^kids/.test(String(m.category||''))?'kids':'adult');
  const grand=mile&&Number(m.total)%100===0;   // 100回ごとは特別版
  if(grand){root.className='grand';$('bl').textContent='MILESTONE';$('cs').textContent=phrase('grand')}
- S={grp,mile,grand,total:Number(m.total)||0,dur:grand?11.6:DUR,g0:grand?2.95:0,cs,big:mile,y1:grp?742:grand?842:mile?736:572,h1:grp?15:grand?42:46,red:!grp&&!mile&&beltOf(m)===B.black};
+ S={grp,mile,grand,total:Number(m.total)||0,dur:grand?11.6:DUR,g0:grand?2.95:0,cs,mids,big:mile,y1:grp?742:grand?842:mile?736:580,h1:grp?Math.min(28,94/item.list.length):grand?46:mile?52:60};
 }
 // 長い名前・人数が多いときは、収まるまで文字を小さくする（表示してから測る）
 function fit(){
@@ -2524,7 +2538,8 @@ function draw(T){
  const lead=mix(-160,2100+n*70,1-Math.pow(1-cl((t-.05)/.55),2.2)),cy=mix(S.grand?540:S.mile?500:400,S.y1,go),hh=mix(S.grp?300/n:S.grand?640:S.mile?330:215,S.h1,go);
  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(U.r,cv.width,cv.height);gl.uniform1f(U.t,t+2.2);gl.uniform1f(U.cy,cy);gl.uniform1f(U.hh,hh);gl.uniform1f(U.lead,lead);gl.uniform1f(U.tail,mix(-300,2300+n*70,ex));gl.uniform1f(U.n,n);
-  gl.uniform1f(U.tab,S.grp||S.mile?0:sm((t-.9)/.5));gl.uniform1f(U.amp,mix(.45,S.grand?.7:1,go));const f=new Float32Array(18);S.cs.forEach((c,i)=>f.set(c,i*3));gl.uniform3fv(U.c,f);S.red?gl.uniform3f(U.tc,.55,.03,.04):gl.uniform3f(U.tc,.035,.035,.04);
+  gl.uniform1f(U.tab,sm((t-(S.grand?1.5:.6))/.4));gl.uniform1f(U.silk,S.grand?1-sm((t-1.0)/.9):0);gl.uniform1f(U.amp,mix(.3,.42,go));const f=new Float32Array(18);const gm=S.grand?sm((t-1.0)/.9):1;S.cs.forEach((c,i)=>f.set(c.map((v,j)=>mix(B.gold[0][j],v,gm)),i*3));gl.uniform3fv(U.c,f);
+  const h=new Float32Array(24);S.mids.forEach((c,i)=>{if(c)h.set([...c,gm],i*4)});gl.uniform4fv(U.md,h);
   gl.drawArrays(gl.TRIANGLES,0,3);}
  // 名前は帯の下で用意しておく（帯が下りると見える）
  const nm=$('nm'),z=1.05-.05*out((t-.5)/2.6);nm.style.opacity=t>.5?1:0;nm.style.transform=`scale(${z})`;nm.style.backgroundPosition=mix(100,0,sm(((S.grand?t%3.4:t)-1.25)/1.9))+'% 0';
@@ -2604,7 +2619,7 @@ function chimeGrand(ctx,at){
   };
   window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, chimeGrand, DUR };
   // 名前に使う字の書体を先に読み込んでおく（最初の登場で字体が切り替わるのを防ぐ）
-  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数' + Object.values(PHRASES).flat().join('')); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONE'); } catch (e) {} };
+  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数' + Object.values(PHRASES).flat().join('')); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONE');document.fonts.load("700 30px 'Shippori Mincho B1'", '白灰黄オレンジ緑青紫茶黒帯'); } catch (e) {} };
   if (enabled && isMonitor()) { setTimeout(warm, 1500); setTimeout(warm, 8000); setInterval(warm, 3600 * 1000); }
 
   // 100回の特別版だけを流す。&name=名前&belt=blue&total=200 で、好きな人の名前でも流せる（回数は増えない）
