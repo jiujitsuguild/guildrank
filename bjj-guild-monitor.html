@@ -625,7 +625,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.4</span>
+      <span class="version-tag">v5.5</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2231,7 +2231,7 @@ fetchData();
      年内は「よいお年を」、1/1の0時から「謹賀新年 2027」に自動で切り替わり、期間が終わると通常表示に戻る。
      確認用：?ny=dec（年末の表示）／?ny=jan（年始の表示）／?ny=0（止める）。ON/OFFは日付だけで決める。 -->
 <style id="nyStyle">
-  html.ny-on .scale-wrapper { background-image:url('guild-bg-newyear.jpg'); }
+  html.ny-on .scale-wrapper { background-image:url('guild-bg-newyear-muse.jpg'); }
   #nyLayer { position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; display:none; }
   html.ny-on #nyLayer { display:block; }
   html.en-play #nyLayer { visibility:hidden; }
@@ -2241,7 +2241,8 @@ fetchData();
   .ny-petal.k i { border-radius:1px; }
   @keyframes nyFall { from { transform:translate3d(0,0,0); } to { transform:translate3d(var(--dx),1130px,0); } }
   @keyframes nyTurn { from { transform:rotate(-40deg) scaleX(1); } to { transform:rotate(150deg) scaleX(.45); } }
-  html.ny-on .list-col { background:rgba(5,9,22,.62); box-shadow:0 0 0 14px rgba(5,9,22,.62); border-radius:2px; }   /* 太陽や雪の上でも表が読めるように */
+  html.ny-on .list-col { background:rgba(4,6,14,.34); box-shadow:0 0 0 14px rgba(4,6,14,.34); border-radius:2px; }   /* 太陽や雪の上でも表が読めるように */
+  html.ny-on .n-concept, html.ny-on .n-concept .n-pt { color:#ece6da; text-shadow:0 0 10px #000,0 0 4px #000; }
   html.ny-on .season-chip { color:#ffe3a6; border-color:rgba(226,170,80,.8); background:linear-gradient(135deg,rgba(196,30,30,.42),rgba(120,16,20,.30)); }
 </style>
 <script>
