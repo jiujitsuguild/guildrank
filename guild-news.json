@@ -91,7 +91,7 @@
    "sub_pt": "Seoi nage ②"
   }
  ],
- "tournaments_note": "2026.12.24 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.12.25 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -367,6 +367,12 @@
      "name": "山田 蓮",
      "belt": "白",
      "cls": "キッズ6 ルースター級"
+    },
+    {
+     "name": "大須賀 愛琳",
+     "belt": "灰",
+     "cls": "キッズ4 ミディアムヘビー級",
+     "sex": "女子"
     }
    ]
   },
@@ -420,6 +426,11 @@
      "name": "本田 航",
      "belt": "青",
      "cls": "マスター30 フェザー級"
+    },
+    {
+     "name": "山本 卓良",
+     "belt": "青",
+     "cls": "マスター30 ライト級"
     },
     {
      "name": "近藤 匠晟",
