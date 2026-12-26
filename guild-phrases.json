@@ -1,5 +1,5 @@
 {
- "_memo": "入場演出のフレーズ。white〜blackは帯専用、adultは大人共通、kidsはキッズ、groupは同時に3人以上、grandは100回ごと。22文字くらいまで。足す・消すは自由（モニターは数時間以内に自動で読み込む）",
+ "_memo": "入場演出のフレーズ。white〜blackは帯専用、adultは大人共通、kidsはキッズ、groupは同時に3人以上、grandは100回ごと（日本語は22文字くらいまで）。pt_ で始まるものは、名前にローマ字が入っている人に出るポルトガル語（45文字くらいまで）。足す・消すは自由（モニターは数時間以内に自動で読み込む）",
  "white": [
   "誰もが、白帯から始まった。",
   "今日の「わからない」が、宝になる。",
@@ -194,5 +194,98 @@
   "この数字は、嘘をつかない。",
   "あの日の一回目から、ここまで。",
   "休んだ日も、戻ってきた。"
+ ],
+ "pt_adult": [
+  "Bora treinar!",
+  "Bom te ver por aqui!",
+  "Hoje é dia de evoluir.",
+  "Um treino de cada vez.",
+  "Quem treina, chega lá.",
+  "Cabeça fria, pegada firme.",
+  "Suor hoje, técnica amanhã.",
+  "Pisou no tatame, já ganhou o dia.",
+  "Técnica vence força.",
+  "O tatame não mente.",
+  "Aqui ninguém treina sozinho.",
+  "Deixa o cansaço na porta.",
+  "Sem pressa, mas sem parar.",
+  "Caiu? Levanta e pega de novo.",
+  "Treino bom é treino feito.",
+  "Humildade pra aprender, coragem pra tentar.",
+  "Quem vem sempre, melhora sempre.",
+  "Ajusta a faixa e vamos nessa.",
+  "Cada rola ensina alguma coisa.",
+  "Hoje melhor que ontem.",
+  "Sorriso no rosto e pegada forte.",
+  "Parceiro de treino vale ouro.",
+  "Treina com calma, luta com alma.",
+  "Postura primeiro, o resto vem.",
+  "Constância é o segredo.",
+  "A casa é sua. Bom treino!",
+  "Mais um dia fazendo o que a gente ama.",
+  "Errou? Ótimo, agora aprendeu."
+ ],
+ "pt_white": [
+  "Todo mundo começou na branca.",
+  "Não entendeu hoje? Amanhã entende.",
+  "Bateu, aprendeu.",
+  "Primeiro a defesa, depois a festa.",
+  "Capricha na fuga de quadril.",
+  "Perguntar também é treinar.",
+  "Cada aula, uma peça nova.",
+  "Começar já foi a parte mais difícil."
+ ],
+ "pt_blue": [
+  "Escolhe uma posição e faz dela sua.",
+  "Passar a guarda é paciência.",
+  "Treina hoje o que você evita.",
+  "Travou? É sinal de que vai evoluir.",
+  "Defende bem, ataca melhor.",
+  "Ajuda o faixa branca, todo mundo cresce.",
+  "Conecta uma posição na outra."
+ ],
+ "pt_purple": [
+  "Seu jogo, sua cara.",
+  "Solta a criatividade.",
+  "Arma a cilada com calma.",
+  "Jiujitsu também se joga com a cabeça.",
+  "Testa aquela ideia hoje.",
+  "Um ataque puxa o outro.",
+  "Pensa dois passos à frente."
+ ],
+ "pt_brown": [
+  "Menos força, mais ajuste.",
+  "O detalhe faz a diferença.",
+  "Pressão calma, resultado certo.",
+  "Ensinar é aprender de novo.",
+  "Volta pro básico e vai mais fundo.",
+  "Quem sabe esperar, finaliza.",
+  "Refina o que já é bom."
+ ],
+ "pt_black": [
+  "Faixa preta, cabeça de faixa branca.",
+  "O exemplo fala mais alto.",
+  "Ainda tem muito tatame pela frente.",
+  "O que você passa adiante, fica.",
+  "Calma de quem já viu de tudo.",
+  "Quem ensina nunca para de aprender.",
+  "Tem gente se inspirando em você."
+ ],
+ "pt_kids": [
+  "Que bom que você veio!",
+  "Hoje é dia de aprender brincando!",
+  "Caiu? Levanta sorrindo!",
+  "Capricha na fuga de quadril!",
+  "Respeita o amigo e se diverte!",
+  "Você consegue!",
+  "Errar faz parte. Tenta de novo!",
+  "Quem ajuda o amigo também é forte.",
+  "Hoje o treino vai ser demais!",
+  "Muita energia nesse treino!"
+ ],
+ "pt_grand": [
+  "Treino por treino, até aqui.",
+  "Só quem não para vê essa vista.",
+  "Esse número não mente."
  ]
 }
