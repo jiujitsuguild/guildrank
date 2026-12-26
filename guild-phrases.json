@@ -1,5 +1,5 @@
 {
- "_memo": "入場演出のフレーズ。white〜blackは帯専用、adultは大人共通、kidsはキッズ、groupは同時に3人以上、grandは100回ごと（日本語は22文字くらいまで）。pt_ で始まるものは、名前にローマ字が入っている人に出るポルトガル語（45文字くらいまで）。足す・消すは自由（モニターは数時間以内に自動で読み込む）",
+ "_memo": "入場演出のフレーズ。white〜blackは帯専用、adultは大人共通、kidsはキッズ、groupは同時に3人以上、grandは100回ごと（日本語は22文字くらいまで）。pt_ で始まるものは、名前にローマ字が入っている人に出るポルトガル語（45文字くらいまで）。en_ で始まるものは、英語で出す会員（Jasonさん）用（45文字くらいまで）。足す・消すは自由（モニターは数時間以内に自動で読み込む）",
  "white": [
   "誰もが、白帯から始まった。",
   "今日の「わからない」が、宝になる。",
@@ -287,5 +287,46 @@
   "Treino por treino, até aqui.",
   "Só quem não para vê essa vista.",
   "Esse número não mente."
+ ],
+ "en_adult": [
+  "Good to see you on the mats!",
+  "Let's roll!",
+  "One round at a time.",
+  "Show up. That's the secret.",
+  "Leave your worries at the door.",
+  "Slow is smooth, smooth is fast.",
+  "Technique beats muscle.",
+  "The mat never lies.",
+  "Tap, learn, repeat.",
+  "Good partners make good jiu-jitsu.",
+  "Breathe first, then move.",
+  "Better than yesterday.",
+  "Today's sweat, tomorrow's technique.",
+  "Stay calm, stay heavy.",
+  "Nobody gets good alone.",
+  "Grips first, questions later.",
+  "Have fun out there!",
+  "Just one more round.",
+  "Small steps, every class.",
+  "You showed up. That's a win.",
+  "Posture first, everything else follows.",
+  "Lost a round? Gained a lesson.",
+  "Work hard, tap early, come back.",
+  "This is your home mat."
+ ],
+ "en_blue": [
+  "Pick one move and own it.",
+  "Guard passing takes patience.",
+  "Train the spot you avoid.",
+  "A plateau means growth is coming.",
+  "Good escapes make brave attacks.",
+  "Look after the white belts.",
+  "Link one move to the next.",
+  "Start from your worst position today."
+ ],
+ "en_grand": [
+  "One class at a time, all the way here.",
+  "Only those who stay see this view.",
+  "This number doesn't lie."
  ]
 }

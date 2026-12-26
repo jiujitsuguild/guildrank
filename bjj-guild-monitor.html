@@ -641,7 +641,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v5.9</span>
+      <span class="version-tag">v6.0</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -2449,7 +2449,7 @@ fetchData();
 /* まとめて */
 #lx.grp .nm{top:25%;font-size:calc(var(--u)*3.7);line-height:1.95;white-space:normal;padding:0 calc(var(--u)*8);letter-spacing:.1em}
 #lx.grp .nm span{display:inline-block;margin:0 calc(var(--u)*1.9)}#lx.grp .nu{display:none}#lx.grp .ms{top:82%}
-/* ポルトガル語 */
+/* ポルトガル語・英語 */
 #lx.pt .ms,#lx.pt .cs{font-family:'Cormorant Garamond','Shippori Mincho B1',serif;font-weight:500;letter-spacing:.05em;text-indent:0}
 #lx.pt .ms{font-size:calc(var(--u)*3.7);top:85.2%}#lx.pt.mile .ms{font-size:calc(var(--u)*4.2);top:78.5%}#lx.pt.grand .ms{font-size:calc(var(--u)*4.4);top:85.5%}#lx.pt .cs{font-size:calc(var(--u)*3.7)}
 /* 100回ごとの特別版 */
@@ -2490,7 +2490,7 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
   // 本体は guild-phrases.json（帯ごと）。読み込めないときだけ、上の予備を使う
   const loadPhrases = () => fetch('guild-phrases.json?t=' + Math.floor(Date.now() / 36e5)).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
-    Object.keys(j).forEach(k => { const v = Array.isArray(j[k]) ? j[k].filter(x => typeof x === 'string' && x && x.length <= (k.indexOf('pt_') === 0 ? 48 : 26)) : []; if (v.length) { PHRASES[k] = v; delete bags[k]; } });
+    Object.keys(j).forEach(k => { const v = Array.isArray(j[k]) ? j[k].filter(x => typeof x === 'string' && x && x.length <= (/^(pt|en)_/.test(k) ? 48 : 26)) : []; if (v.length) { PHRASES[k] = v; delete bags[k]; } });
     warmPhrases();
   }).catch(() => {});
   function warmPhrases() { try { document.fonts.load("500 30px 'Shippori Mincho B1'", Array.from(new Set(Object.values(PHRASES).flat().join(''))).join('')); } catch (e) {} }
@@ -2521,7 +2521,10 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
     return L;
   }
   // 名前にローマ字が入っている人（例：ロビソン Robson）には、ポルトガル語で出す。「F+」は所属の印なので数えない
-  const isPT = m => /[A-Za-zÀ-ÿ]{3,}/.test(String(m.name || '').replace(/F\+/g, '')) && !!PHRASES.pt_adult;
+  // 英語で出す人。増やすときは、名前のローマ字の部分をここに足す
+  const EN_NAMES = ['Jason'];
+  const isEN = m => !!PHRASES.en_adult && EN_NAMES.some(n => new RegExp('(^|[^A-Za-z])' + n + '([^A-Za-z]|$)', 'i').test(String(m.name || '')));
+  const isPT = m => !isEN(m) && /[A-Za-zÀ-ÿ]{3,}/.test(String(m.name || '').replace(/F\+/g, '')) && !!PHRASES.pt_adult;
   const FAIXA = { white:'BRANCA', gray:'CINZA', yellow:'AMARELA', orange:'LARANJA', green:'VERDE', blue:'AZUL', purple:'ROXA', brown:'MARROM', black:'PRETA' };
   const numPT = v => Number(v).toLocaleString('pt-BR');
   function liveLinesPT(m, no) {
@@ -2554,15 +2557,44 @@ html.en-play .scale-wrapper,html.en-play #xmasLayer,html.en-play #connBadge{visi
     if (Number(m.checkinCountToday) >= 2) return ['Segundo treino do dia. Respeito!', false];
     return [left === 1 ? `Falta só 1 treino pros ${numPT(t + 1)}!` : `Faltam ${left} treinos pros ${numPT(t + left)}!`, false];
   }
-  const beltKey = m => { const b = String(m.belt || '').trim().split('-')[0]; return PHRASES[b] && !/^(adult|kids|group|grand|pt_.*)$/.test(b) ? b : 'adult'; };
+  const numEN = v => Number(v).toLocaleString('en-US');
+  function liveLinesEN(m, no) {
+    const d = new Date(), h = d.getHours(), w = d.getDay(), mo = d.getMonth() + 1, day = d.getDate(), n = Number(m.monthly) || 0, t = Number(m.total) || 0, L = [];
+    if (no === 1) L.push('First one on the mats today!');
+    if (no >= 5) L.push(`${no} of us today. Heating up!`);
+    if (n === 1) L.push('First class of the month. Here we go!');
+    if (n >= 3) L.push(`${n} classes this month. Keep it up!`);
+    if (n >= 12) L.push(`${n} classes this month. What a pace!`);
+    if (t >= 60) L.push(`${numEN(t)} classes and counting.`);
+    if (h >= 5 && h < 12) L.push('Good morning! Great way to start the day.');
+    if (h >= 17) L.push('Good evening! Leave the day on the mat.');
+    if (w === 1) L.push('Mondays are better on the mat.');
+    if (w === 5) L.push('Friday night, jiu-jitsu night.');
+    if (w === 0 || w === 6) L.push('Weekend training. Respect.');
+    if (mo === 12 && day >= 20) L.push('Finishing the year on the mats!');
+    if (mo === 1 && day <= 15) L.push('New year, new game!');
+    if (mo === 12 || mo <= 2) L.push('Cold outside, warm on the mats.');
+    if (mo >= 6 && mo <= 9) L.push("Drink some water and let's roll!");
+    return L.filter(x => x !== 'Friday night, jiu-jitsu night.' || h >= 17);
+  }
+  function messageEN(m, before, ja) {
+    if (!ja[0]) return ja;
+    const t = Number(m.total) || 0, left = 50 - t % 50, last = before && Date.parse(before.lastCheckinAt);
+    if (t === 1) return ['Welcome to the Guild!', ja[1]];
+    if (ja[1]) return [`${numEN(t)} classes. Congratulations!`, true];
+    if (last && Date.now() - last > 21 * 864e5) return ['Welcome back!', false];
+    if (Number(m.checkinCountToday) >= 2) return ['Second class today. Respect!', false];
+    return [left === 1 ? `Just 1 more class to ${numEN(t + 1)}!` : `${left} more classes to ${numEN(t + left)}!`, false];
+  }
+  const beltKey = m => { const b = String(m.belt || '').trim().split('-')[0]; return PHRASES[b] && !/^(adult|kids|group|grand|pt_.*|en_.*)$/.test(b) ? b : 'adult'; };
   let recentLive = [];
   // 大人：帯専用 45%・その場で作る文 25%・共通 30%。キッズはキッズ専用だけ
   function pick(m, no) {
-    const pt = isPT(m), pre = pt ? 'pt_' : '';
-    if (/^kids/.test(String(m.category || ''))) return phrase(pt && PHRASES.pt_kids ? 'pt_kids' : 'kids');
+    const pt = isPT(m), en = isEN(m), pre = en ? 'en_' : pt ? 'pt_' : '';
+    if (/^kids/.test(String(m.category || ''))) return phrase(PHRASES[pre + 'kids'] ? pre + 'kids' : 'kids');
     const x = Math.random();
     if (x < .25) {
-      const L = (pt ? liveLinesPT : liveLines)(m, no).filter(s => recentLive.indexOf(s) < 0);
+      const L = (en ? liveLinesEN : pt ? liveLinesPT : liveLines)(m, no).filter(s => recentLive.indexOf(s) < 0);
       if (L.length) { const s = L[Math.floor(Math.random() * L.length)]; recentLive.push(s); if (recentLive.length > 12) recentLive.shift(); return s; }
     }
     const bk = beltKey(m);
@@ -2650,10 +2682,10 @@ function initGL(){
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null});cv.addEventListener('webglcontextrestored',initGL);
 initGL();   // 帯が描けないテレビでも、名前と数字はそのまま出る
 const cl=v=>v<0?0:v>1?1:v,sm=v=>{v=cl(v);return v*v*v*(v*(6*v-15)+10)},out=v=>1-Math.pow(1-cl(v),4),mix=(a,b,k)=>a+(b-a)*k;
-const DUR=6.4,clean=n=>esc(String(n||"").replace(/\s*F\+\s*$/,"").replace(/[ 　]+/g," ").trim()),beltOf=m=>B[String(m.belt||"").trim().split("-")[0]]||B.white;
+const DUR=6.4,clean=n=>esc(String(n||"").normalize("NFKC").replace(/\s*F\+\s*$/,"").replace(/[ 　]+/g," ").trim()),beltOf=m=>B[String(m.belt||"").trim().split("-")[0]]||B.white;
 let S;
 function build(item){
- const grp=item.list.length>1,m=item.list[0].m,pt=!grp&&isPT(m),ms=grp?[null,false]:pt?messagePT(m,item.list[0].before,message(m,item.list[0].before)):message(m,item.list[0].before),mile=ms[1];
+ const grp=item.list.length>1,m=item.list[0].m,pt=!grp&&isPT(m),en=!grp&&isEN(m),ms=grp?[null,false]:en?messageEN(m,item.list[0].before,message(m,item.list[0].before)):pt?messagePT(m,item.list[0].before,message(m,item.list[0].before)):message(m,item.list[0].before),mile=ms[1];
  root.classList.remove('pt');
  root.className=grp?'grp':mile?'mile':'';
  const cs=item.list.map(x=>beltOf(x.m)[0]),mids=item.list.map(x=>midOf(x.m));   // 帯は、いつも本人の色
@@ -2665,8 +2697,8 @@ function build(item){
  $('nu').innerHTML=grp?'':`<span>今日の仲間<b>${item.no}<i>人目</i></b></span><span>今月の稽古<b>${Number(m.monthly)||0}<i>回</i></b></span><span>通算の稽古<b>${total}<i>回</i></b></span>`;
  $('ms').textContent=ms[0]||(grp?phrase('group'):pick(m,item.no));
  const grand=mile&&Number(m.total)%100===0;   // 100回ごとは特別版
- if(grand){root.className='grand';$('bl').textContent='MILESTONE';$('cs').textContent=phrase(pt&&PHRASES.pt_grand?'pt_grand':'grand')}
- if(pt)root.classList.add('pt');
+ if(grand){root.className='grand';$('bl').textContent='MILESTONE';$('cs').textContent=phrase(en&&PHRASES.en_grand?'en_grand':pt&&PHRASES.pt_grand?'pt_grand':'grand')}
+ if(pt||en)root.classList.add('pt');   // 欧文の書体
  S={grp,mile,grand,total:Number(m.total)||0,dur:grand?11.6:DUR,g0:grand?2.95:0,cs,mids,big:mile,y1:grp?742:grand?842:mile?736:580,h1:grp?Math.min(28,94/item.list.length):grand?46:mile?52:60};
 }
 // 長い名前・人数が多いときは、収まるまで文字を小さくする（表示してから測る）
@@ -2799,7 +2831,7 @@ function chimeGrand(ctx,at){
   };
   window.guildEntranceTest = { build: i => { build(i); root.style.display = 'block'; fit(); return S.big; }, draw, chime, chimeGrand, DUR };
   // 名前に使う字の書体を先に読み込んでおく（最初の登場で字体が切り替わるのを防ぐ）
-  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => m.name).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数' + '今日人目熱月回積重技立挑戦調子稽古体宿0123456789'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,.!?ABCÉãáàâçéêíóôõúabcdefghijklmnopqrstuvwxyz'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONEFAIXABRANCAZULROXAMARROMPRETACINZAVERDELARANJA');document.fonts.load("700 30px 'Shippori Mincho B1'", '白灰黄オレンジ緑青紫茶黒帯'); } catch (e) {} };
+  const warm = () => { try { const n = (typeof allMembers !== 'undefined' ? allMembers : []).map(m => String(m.name).normalize('NFKC')).join(''); document.fonts.load("700 80px 'Shippori Mincho B1'", n + '見本太郎花子健'); document.fonts.load("500 30px 'Shippori Mincho B1'", '今日の仲間人目月稽古通算回、達成。おかえりなさいようこそ柔術ギルドへ本二度も一緒にいをまであと積み重ねた数' + '今日人目熱月回積重技立挑戦調子稽古体宿0123456789'); document.fonts.load("500 80px 'Cormorant Garamond'", '0123456789,.!?\'-ABCÉãáàâçéêíóôõúabcdefghijklmnopqrstuvwxyz'); document.fonts.load("500 20px Cinzel", 'BELTMILESTONEFAIXABRANCAZULROXAMARROMPRETACINZAVERDELARANJA');document.fonts.load("700 30px 'Shippori Mincho B1'", '白灰黄オレンジ緑青紫茶黒帯'); } catch (e) {} };
   if (enabled && isMonitor()) { loadPhrases(); setInterval(loadPhrases, 3 * 3600 * 1000); setTimeout(warm, 1500); setTimeout(warm, 8000); setInterval(warm, 3600 * 1000); }
 
   // 100回の特別版だけを流す。&name=名前&belt=blue&total=200 で、好きな人の名前でも流せる（回数は増えない）
