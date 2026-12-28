@@ -641,7 +641,7 @@ html.force-pc body { overflow:hidden !important; }
   <footer class="pc-footer">
     <div class="footer-left">
       <span class="footer-logo">⚔ BJJ Guild Monitor</span>
-      <span class="version-tag">v6.0</span>
+      <span class="version-tag">v6.1</span>
       <div class="footer-sep"></div>
       <span class="last-upd" id="pcLastUpd">Last Updated: —</span>
     </div>
@@ -1184,7 +1184,7 @@ async function doCheckin() {
         if (!Array.isArray(data.members)) continue;
         const fresh = data.members.find(m => String(m.id).trim() === String(NFC_MEMBER_ID).trim());
         if (!fresh) continue;
-        allMembers = data.members;
+        allMembers = activeMembers(data.members);
         nfcMember  = fresh;
         const increased = fresh.monthly > beforeMonthly || fresh.total > beforeTotal || (fresh.checkedInToday === true && !beforeChecked);
         if (increased) return { increased: true, fresh };
@@ -1339,7 +1339,7 @@ async function fetchData(isRefresh = false) {
       const res  = await fetchWithTimeout(`${SHEET_API_URL}?t=${Date.now()}`, {}, timeoutMs);
       const data = await res.json();
       if (data.error || !Array.isArray(data.members)) throw new Error(data.error||'invalid');
-      newMembers = data.members;
+      newMembers = activeMembers(data.members);
       isOnline = true;
       lastGoodFetch = Date.now();
     } catch(e) {
@@ -1446,7 +1446,10 @@ function renderInstructorWidget(instructors) {
   `;
 }
 
-// 登録メンバー数（シートの全員。インストラクターも含む）をヘッダーに表示
+// 退会した人：シートの category を「退会」にすると、人数にも一覧にも出ない（回数の記録はシートに残る。元の区分に戻せば復帰）
+function activeMembers(list) { return list.filter(m => String(m.category || '').trim() !== '退会'); }
+
+// 登録メンバー数（退会を除く全員。インストラクターも含む）をヘッダーに表示
 function updateMemberCount() {
   const n = allMembers.length, el = document.getElementById('pcMemberCount'), sep = document.getElementById('pcMemberSep');
   if (!el || !sep) return;
