@@ -110,7 +110,7 @@
    "sub_pt": "Manhã 10h45 ・ Noite normal"
   }
  ],
- "tournaments_note": "2026.12.28 時点 ・ ASJJF 参加者一覧より",
+ "tournaments_note": "2026.12.31 時点 ・ ASJJF 参加者一覧より",
  "tournaments": [
   {
    "name": "Central Japan Open Jiu Jitsu Championship 2026",
@@ -255,6 +255,11 @@
      "belt": "白",
      "cls": "アダルト18 フェザー級",
      "open": true
+    },
+    {
+     "name": "水野 正樹",
+     "belt": "白",
+     "cls": "マスター51 フェザー級"
     },
     {
      "name": "山田 縁",
@@ -441,6 +446,12 @@
      "belt": "青",
      "cls": "アダルト18 ライトフェザー級",
      "sex": "女子"
+    },
+    {
+     "name": "岩浪 一輝",
+     "belt": "白",
+     "cls": "アダルト18 ヘビー級",
+     "open": true
     },
     {
      "name": "諸岡 伸",
