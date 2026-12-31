@@ -28,7 +28,13 @@
   "昨日より一秒、長く耐えろ。",
   "体は、ちゃんと覚えている。",
   "迷ったら、まず姿勢から。",
-  "今日も、よく来た。"
+  "今日も、よく来た。",
+  "結んだ白帯が、さまになってる。",
+  "知らない技の数だけ、楽しみがある。",
+  "はじめたあの日の君に、拍手を。",
+  "ドアを開けた勇気が、今日も光る。",
+  "先輩たちも、同じ所で迷った。",
+  "今日の一回が、ちゃんと積もる。"
  ],
  "blue": [
   "伸び悩みは、伸びる前ぶれ。",
@@ -50,7 +56,11 @@
   "続けた者だけが、壁の先を見る。",
   "試合は、答え合わせだ。",
   "流れを切るな。つなげ。",
-  "今日は、苦手と組もう。"
+  "今日は、苦手と組もう。",
+  "壁が見えたら、近くまで来た証。",
+  "その得意技、今日も見せてくれ。",
+  "止められた所から、面白くなる。",
+  "かからない技に、あと一工夫。"
  ],
  "purple": [
   "自分だけの柔術を、描け。",
@@ -70,7 +80,10 @@
   "強さに、色気を。",
   "理屈と感覚を、結べ。",
   "動きの中に、答えがある。",
-  "負け筋を、勝ち筋に変えろ。"
+  "負け筋を、勝ち筋に変えろ。",
+  "今日のひらめきを、試してみよう。",
+  "寄り道した技が、武器になる。",
+  "「なんだそれ」と、言わせよう。"
  ],
  "brown": [
   "削ぎ落とした先に、本質がある。",
@@ -89,7 +102,10 @@
   "待てる者は、崩れない。",
   "茶は、熟した色。",
   "その一手に、年月がにじむ。",
-  "道場の空気を、つくる人。"
+  "道場の空気を、つくる人。",
+  "音もなく詰めて、逃がさない。",
+  "角をとって、芯を残す。",
+  "君のひとことで、誰かが伸びる。"
  ],
  "black": [
   "その背中を、みんなが見ている。",
@@ -107,7 +123,10 @@
   "技は受け継がれ、生き続ける。",
   "余裕とは、積み重ねのこと。",
   "マットの上では、ずっと生徒。",
-  "後ろに、道ができている。"
+  "後ろに、道ができている。",
+  "何千回目でも、新しい発見を。",
+  "いるだけで、道場が引き締まる。",
+  "教わる楽しさを、今も知っている。"
  ],
  "adult": [
   "静かに、強くなる。",
@@ -149,7 +168,13 @@
   "マットは、嘘をつかない。",
   "やるほどに、奥が深い。",
   "今日も、いい顔してる。",
-  "ここが、君の居場所だ。"
+  "ここが、君の居場所だ。",
+  "新しい気持ちで、帯を結ぼう。",
+  "体を温めて、ゆっくりいこう。",
+  "待ってたよ。さあ、組もう。",
+  "考えごとは、靴と一緒に置いて。",
+  "握手ひとつで、もう仲間。",
+  "帰り道、きっと足どりが軽い。"
  ],
  "kids": [
   "きょうも、つよくなろう。",
@@ -173,7 +198,11 @@
   "どうぎが、にあってるね。",
   "きょうのヒーローは、きみだ。",
   "ちょうせんした人に、はくしゅ。",
-  "みんなで、つよくなろう。"
+  "みんなで、つよくなろう。",
+  "きてくれて、うれしいな。",
+  "あたらしいわざに、あえるかな。",
+  "おおきくいきをすって、さあいこう。",
+  "きみのえがおで、みんな元気。"
  ],
  "group": [
   "今日も、一緒に。",
@@ -185,7 +214,8 @@
   "今日は、誰と組もうか。",
   "この顔ぶれ、楽しくなりそうだ。",
   "みんなで、いい汗を。",
-  "集まれば、技が生まれる。"
+  "集まれば、技が生まれる。",
+  "輪が、またひとつ大きくなる。"
  ],
  "grand": [
   "積み重ねた、稽古の数。",
@@ -223,7 +253,11 @@
   "Constância é o segredo.",
   "A casa é sua. Bom treino!",
   "Mais um dia fazendo o que a gente ama.",
-  "Errou? Ótimo, agora aprendeu."
+  "Errou? Ótimo, agora aprendeu.",
+  "Chegou quem faltava!",
+  "Energia renovada, faixa amarrada.",
+  "Esquece o celular e vem pro rola.",
+  "Treino, risada e resenha. Tá completo."
  ],
  "pt_white": [
   "Todo mundo começou na branca.",
@@ -233,7 +267,8 @@
   "Capricha na fuga de quadril.",
   "Perguntar também é treinar.",
   "Cada aula, uma peça nova.",
-  "Começar já foi a parte mais difícil."
+  "Começar já foi a parte mais difícil.",
+  "Calma, respira. Tá indo muito bem!"
  ],
  "pt_blue": [
   "Escolhe uma posição e faz dela sua.",
@@ -242,7 +277,9 @@
   "Travou? É sinal de que vai evoluir.",
   "Defende bem, ataca melhor.",
   "Ajuda o faixa branca, todo mundo cresce.",
-  "Conecta uma posição na outra."
+  "Conecta uma posição na outra.",
+  "Repete até sair no automático.",
+  "O difícil de ontem já sai fácil hoje."
  ],
  "pt_purple": [
   "Seu jogo, sua cara.",
@@ -251,7 +288,8 @@
   "Jiujitsu também se joga com a cabeça.",
   "Testa aquela ideia hoje.",
   "Um ataque puxa o outro.",
-  "Pensa dois passos à frente."
+  "Pensa dois passos à frente.",
+  "Inventa, erra, ri e inventa de novo."
  ],
  "pt_brown": [
   "Menos força, mais ajuste.",
@@ -260,7 +298,8 @@
   "Ensinar é aprender de novo.",
   "Volta pro básico e vai mais fundo.",
   "Quem sabe esperar, finaliza.",
-  "Refina o que já é bom."
+  "Refina o que já é bom.",
+  "Sem barulho, sem pressa, sem espaço."
  ],
  "pt_black": [
   "Faixa preta, cabeça de faixa branca.",
@@ -269,7 +308,8 @@
   "O que você passa adiante, fica.",
   "Calma de quem já viu de tudo.",
   "Quem ensina nunca para de aprender.",
-  "Tem gente se inspirando em você."
+  "Tem gente se inspirando em você.",
+  "Sua presença já muda o treino."
  ],
  "pt_kids": [
   "Que bom que você veio!",
@@ -281,7 +321,9 @@
   "Errar faz parte. Tenta de novo!",
   "Quem ajuda o amigo também é forte.",
   "Hoje o treino vai ser demais!",
-  "Muita energia nesse treino!"
+  "Muita energia nesse treino!",
+  "Bate aqui! Bora pro tatame!",
+  "Cada treino é uma aventura nova!"
  ],
  "pt_grand": [
   "Treino por treino, até aqui.",
@@ -312,7 +354,10 @@
   "Posture first, everything else follows.",
   "Lost a round? Gained a lesson.",
   "Work hard, tap early, come back.",
-  "This is your home mat."
+  "This is your home mat.",
+  "So glad you made it in today!",
+  "Fresh start, same good people.",
+  "Tie your belt, clear your head."
  ],
  "en_blue": [
   "Pick one move and own it.",
@@ -322,7 +367,8 @@
   "Good escapes make brave attacks.",
   "Look after the white belts.",
   "Link one move to the next.",
-  "Start from your worst position today."
+  "Start from your worst position today.",
+  "That move is starting to look like yours."
  ],
  "en_grand": [
   "One class at a time, all the way here.",
